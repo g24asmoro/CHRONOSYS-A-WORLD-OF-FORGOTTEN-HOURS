@@ -1,7 +1,7 @@
 // Interface strings for each language.
 export const ui = {
   en: {
-    nav: { world: 'World', history: 'History', elarion: 'Elarion', species: 'Species', factions: 'Factions', gods: 'Gods' },
+    nav: { world: 'World', history: 'History', elarion: 'Elarion', species: 'Species', shop: 'Shop', factions: 'Factions', gods: 'Gods' },
     navLabel: 'Main',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -46,6 +46,23 @@ export const ui = {
     noMatch: (q) => `No species match “${q}”. The Hollow Hours may have swallowed them.`,
     speciesNote: 'Rules follow D&D 5e (2014). Portraits are original illustrations made for Chronosys.',
 
+    shopEyebrow: "The Merchant's Quarter",
+    shopTitle: 'Arms, Armor & Provisions',
+    shopIntro: 'Every road out of Eldermere begins at a shop counter. Prices are in copper (CP), silver (SP), and gold (GP).',
+    shopTabs: { weapons: 'Weapons', gear: 'Adventuring Gear', armor: 'Armor' },
+    shopLabel: 'Shop categories',
+    shopSearch: 'Search items or properties…',
+    shopNoMatch: (q) => `The merchant shakes their head — nothing matches “${q}”.`,
+    shopItems: (n) => `${n} items`,
+    shopGroups: {
+      simpleMelee: 'Simple Melee Weapons', simpleRanged: 'Simple Ranged Weapons',
+      martialMelee: 'Martial Melee Weapons', martialRanged: 'Martial Ranged Weapons',
+      light: 'Light Armor', medium: 'Medium Armor', heavy: 'Heavy Armor', shield: 'Shield'
+    },
+    shopDon: { light: '1 minute to don or doff', medium: '5 minutes to don, 1 minute to doff', heavy: '10 minutes to don, 5 minutes to doff', shield: '' },
+    colName: 'Name', colDamage: 'Damage', colProps: 'Properties', colMastery: 'Mastery', colWeight: 'Weight', colCost: 'Cost',
+    colItem: 'Item', colArmor: 'Armor', colAC: 'Armor Class (AC)', colStr: 'Strength', colStealth: 'Stealth',
+
     abilityScores: 'Ability Scores',
     asi: 'Ability Score Increase',
     size: 'Size',
@@ -72,7 +89,7 @@ export const ui = {
   },
 
   id: {
-    nav: { world: 'Dunia', history: 'Sejarah', elarion: 'Elarion', species: 'Spesies', factions: 'Faksi', gods: 'Dewa' },
+    nav: { world: 'Dunia', history: 'Sejarah', elarion: 'Elarion', species: 'Spesies', shop: 'Toko', factions: 'Faksi', gods: 'Dewa' },
     navLabel: 'Utama',
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
@@ -116,6 +133,23 @@ export const ui = {
     viewDetails: (n) => `Lihat detail ${n}`,
     noMatch: (q) => `Tidak ada spesies yang cocok dengan “${q}”. Mungkin Hollow Hours telah menelannya.`,
     speciesNote: 'Aturan mengikuti D&D 5e (2014). Potret adalah ilustrasi orisinal yang dibuat untuk Chronosys.',
+
+    shopEyebrow: 'Kawasan Pedagang',
+    shopTitle: 'Senjata, Zirah & Perbekalan',
+    shopIntro: 'Setiap perjalanan dari Eldermere dimulai di meja toko. Harga dalam tembaga (CP), perak (SP), dan emas (GP).',
+    shopTabs: { weapons: 'Senjata', gear: 'Perlengkapan', armor: 'Zirah' },
+    shopLabel: 'Kategori toko',
+    shopSearch: 'Cari barang atau properti…',
+    shopNoMatch: (q) => `Pedagang menggeleng — tidak ada yang cocok dengan “${q}”.`,
+    shopItems: (n) => `${n} barang`,
+    shopGroups: {
+      simpleMelee: 'Senjata Jarak Dekat Sederhana', simpleRanged: 'Senjata Jarak Jauh Sederhana',
+      martialMelee: 'Senjata Jarak Dekat Militer', martialRanged: 'Senjata Jarak Jauh Militer',
+      light: 'Zirah Ringan', medium: 'Zirah Sedang', heavy: 'Zirah Berat', shield: 'Perisai'
+    },
+    shopDon: { light: '1 menit untuk memakai atau melepas', medium: '5 menit memakai, 1 menit melepas', heavy: '10 menit memakai, 5 menit melepas', shield: '' },
+    colName: 'Nama', colDamage: 'Kerusakan', colProps: 'Properti', colMastery: 'Mastery', colWeight: 'Berat', colCost: 'Harga',
+    colItem: 'Barang', colArmor: 'Zirah', colAC: 'Armor Class (AC)', colStr: 'Kekuatan', colStealth: 'Siluman',
 
     abilityScores: 'Skor Kemampuan',
     asi: 'Peningkatan Skor Kemampuan',

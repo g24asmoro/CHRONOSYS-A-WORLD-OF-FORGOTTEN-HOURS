@@ -3,7 +3,7 @@
   import LangSwitch from './LangSwitch.svelte';
   import { i18n } from '../i18n.svelte.js';
 
-  const links = ['world', 'history', 'elarion', 'species', 'factions', 'gods'];
+  const links = ['world', 'history', 'elarion', 'species', 'shop', 'factions', 'gods'];
 
   let scrolled = $state(false);
   let open = $state(false);
@@ -101,7 +101,7 @@
   }
   li { display: flex; align-items: center; }
   nav a {
-    position: relative; display: block; padding: 9px 18px;
+    position: relative; display: block; padding: 9px 15px;
     font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.06em;
     color: #d9cdb2; text-decoration: none; transition: color 0.2s;
   }
@@ -121,7 +121,7 @@
   .right { display: flex; align-items: center; gap: 12px; justify-self: end; }
   .toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px; color: var(--gold); cursor: pointer; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .bar { grid-template-columns: 1fr auto; height: 68px; }
     .brand { font-size: 1.3rem; }
     .brand img { width: 46px; height: 46px; }
