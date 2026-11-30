@@ -3,10 +3,9 @@
   import Hero from './lib/components/Hero.svelte';
   import World from './lib/components/World.svelte';
   import WorldMap from './lib/components/WorldMap.svelte';
-  import Eldermere from './lib/components/Eldermere.svelte';
-  import Peoples from './lib/components/Peoples.svelte';
+  import Species from './lib/components/Species.svelte';
   import Lore from './lib/components/Lore.svelte';
-  import Campaign from './lib/components/Campaign.svelte';
+  import Footer from './lib/components/Footer.svelte';
 </script>
 
 <Nav />
@@ -14,8 +13,7 @@
   <Hero />
   <World />
   <WorldMap />
-  <Eldermere />
-  <Peoples />
+  <Species />
   <Lore />
 </main>
-<Campaign />
+<Footer />

@@ -1,6 +1,6 @@
 // Chronosys flavor + portrait settings for each playable people.
 // Rules data (ability scores, traits, subraces) lives in races.json,
-// extracted from the 5e.tools 2014 dataset.
+// based on D&D 5e (2014) rules.
 
 export const raceLore = {
   Human: {
@@ -108,5 +108,3 @@ export const sourceNames = {
   ERLW: 'Eberron: Rising from the Last War'
 };
 
-export const raceUrl = (name, source) =>
-  `https://2014.5e.tools/races.html#${name.toLowerCase().replace(/\s+/g, '%20')}_${source.toLowerCase()}`;

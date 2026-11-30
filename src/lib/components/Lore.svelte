@@ -1,9 +1,8 @@
 <script>
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
-  import { factions, gods, magic, artifactsText, secrets } from '../data/world.js';
+  import { factions, gods } from '../data/world.js';
 
-  let unsealed = $state(false);
 </script>
 
 <section id="factions">
@@ -58,58 +57,6 @@
   </div>
 </section>
 
-<section id="magic">
-  <div class="container">
-    <div class="section-head" use:reveal>
-      <span class="eyebrow">Magic in Chronosys</span>
-      <h2 class="section-title">The Four Currents</h2>
-    </div>
-    <div class="magic">
-      {#each magic as m, i}
-        <article class="card school" class:rare={m.rare} use:reveal={i * 90}>
-          <span class="mi"><Icon name={m.icon} size={32} /></span>
-          <h3>{m.name} {#if m.rare}<span class="chip rare-chip">Rare</span>{/if}</h3>
-          <p>{m.text}</p>
-        </article>
-      {/each}
-    </div>
-
-    <div class="artifacts card" use:reveal>
-      <svg viewBox="0 0 120 120" aria-hidden="true" class="relic">
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#d9b45a" stroke-opacity=".4" />
-        <path d="M60 18 L96 60 L60 102 L24 60Z" fill="rgba(127,211,230,.12)" stroke="#7fd3e6" stroke-width="2" />
-        <path d="M60 34 L80 60 L60 86 L40 60Z" fill="none" stroke="#d9b45a" stroke-width="1.5" />
-        <circle cx="60" cy="60" r="7" fill="#7fd3e6" class="core" />
-      </svg>
-      <div>
-        <span class="eyebrow">Artifacts</span>
-        <h3>Relics of the Architects</h3>
-        <p>{artifactsText}</p>
-      </div>
-    </div>
-
-    <div class="secrets" class:unsealed use:reveal>
-      <div class="seal-head">
-        <span class="lock"><Icon name={unsealed ? 'unlock' : 'lock'} size={26} /></span>
-        <div>
-          <h3>Dungeon Master Secrets</h3>
-          <p>DM-only material. Do not share with players until the time is right.</p>
-        </div>
-        <button class="btn {unsealed ? 'btn-ghost' : 'btn-primary'}" onclick={() => (unsealed = !unsealed)} aria-expanded={unsealed} aria-controls="secret-list">
-          {unsealed ? 'Reseal' : 'Break the Seal'}
-        </button>
-      </div>
-      <div id="secret-list" class="secret-list" aria-hidden={!unsealed} inert={!unsealed}>
-        {#each secrets as s}
-          <article>
-            <h4>{s.name}</h4>
-            <p>{s.text}</p>
-          </article>
-        {/each}
-      </div>
-    </div>
-  </div>
-</section>
 
 <style>
   .factions { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
@@ -136,43 +83,12 @@
   .god h3 { font-size: 1.5rem; margin-bottom: 4px; color: var(--c); }
   .god p { color: var(--muted); font-style: italic; margin: 0; }
 
-  .magic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .school { transition: transform 0.3s; }
-  .school:hover { transform: translateY(-4px); }
-  .mi { color: var(--gold); }
-  .school h3 { font-size: 1.25rem; margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .school p { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.45; }
-  .rare { border-color: rgba(127, 211, 230, 0.55); background: linear-gradient(160deg, rgba(127, 211, 230, 0.12), var(--panel)); box-shadow: 0 0 40px rgba(127, 211, 230, 0.12); }
-  .rare .mi, .rare h3 { color: var(--arcane); }
-  .rare-chip { font-size: 0.7rem; color: var(--arcane); border-color: rgba(127, 211, 230, 0.4); background: rgba(127, 211, 230, 0.08); font-family: var(--display); letter-spacing: 0.1em; }
-
-  .artifacts { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; margin-top: 28px; }
-  .artifacts h3 { font-size: 1.5rem; margin-top: 8px; }
-  .artifacts p { margin: 0; color: #d8ceb8; }
-  .relic { animation: bob 5s ease-in-out infinite; }
-  .core { animation: glow 2.4s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-6px); } }
-  @keyframes glow { 50% { opacity: 0.4; } }
-
-  .secrets { margin-top: 28px; border-radius: var(--radius); border: 1px dashed rgba(224, 112, 90, 0.6); background: repeating-linear-gradient(45deg, rgba(224, 112, 90, 0.04) 0 12px, transparent 12px 24px), var(--panel); padding: 24px; }
-  .seal-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .seal-head > div { flex: 1; min-width: 220px; }
-  .seal-head h3 { margin: 0 0 2px; font-size: 1.35rem; color: var(--ember); }
-  .seal-head p { margin: 0; color: var(--muted); }
-  .lock { color: var(--ember); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(224, 112, 90, 0.5); background: rgba(224, 112, 90, 0.1); }
-  .secret-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; filter: blur(8px); opacity: 0.35; user-select: none; max-height: 120px; overflow: hidden; transition: filter 0.6s, opacity 0.6s, max-height 0.6s; }
-  .unsealed .secret-list { filter: none; opacity: 1; user-select: auto; max-height: 1200px; }
-  .secret-list article { padding: 16px; border-radius: 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(224, 112, 90, 0.3); }
-  .secret-list h4 { color: var(--parchment); font-size: 1.05rem; }
-  .secret-list p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.45; }
 
   @media (max-width: 960px) {
-    .magic { grid-template-columns: 1fr 1fr; }
     .gods { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
-    .magic, .gods { grid-template-columns: 1fr; }
-    .artifacts { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .gods { grid-template-columns: 1fr; }
     .faction { padding-left: 24px; padding-top: 120px; }
     .banner { left: 24px; }
     .emblem { left: 44px; }

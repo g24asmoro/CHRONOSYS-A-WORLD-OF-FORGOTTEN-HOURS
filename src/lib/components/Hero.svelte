@@ -115,7 +115,7 @@
     <blockquote class="fade" style="--d:.65s">“{openingQuote}”</blockquote>
     <div class="cta fade" style="--d:.85s">
       <a class="btn btn-primary" href="#world">Enter the World</a>
-      <a class="btn btn-ghost" href="#peoples">Meet the Peoples</a>
+      <a class="btn btn-ghost" href="#species">Meet the Species</a>
     </div>
   </div>
 

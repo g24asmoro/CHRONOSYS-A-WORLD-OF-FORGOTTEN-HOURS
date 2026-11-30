@@ -120,40 +120,6 @@ export const regions = [
   }
 ];
 
-export const eldermere = {
-  intro:
-    'Eldermere is a small town in western Valdoria, home to approximately 8,000 people. It lies along routes connecting farming villages, forests, and roads leading farther afield. Its livelihood depends on local trade, artisans, travelers, and the town guard.',
-  leader: 'Mayor Edric Halvern',
-  structure: 'Local council',
-  places: [
-    { name: 'The Broken Hour', kind: 'Tavern', icon: 'tankard', npc: 'Mara Venn', text: 'A tavern where travelers and adventurers gather.' },
-    { name: "Adventurers' Registry", kind: 'Guild hall', icon: 'scroll', npc: null, text: 'A place to accept jobs, register adventurers, and post notices.' },
-    { name: 'Iron & Ember', kind: 'Smithy', icon: 'anvil', npc: 'Borin Ashforge', text: 'A smithy serving townsfolk and adventurers alike.' },
-    { name: 'The Wandering Flask', kind: 'Travel supplies', icon: 'flask', npc: 'Nib Tallow', text: 'Everything you need before the road gets long.' },
-    { name: 'Sanctum of Dawn', kind: 'Temple', icon: 'sun', npc: 'Sister Elowen', text: 'A place of worship and community service.' },
-    { name: 'Eldermere Watch', kind: 'Town guard', icon: 'shield', npc: 'Captain Garrick Holt', text: 'Keeps the peace within the walls and on nearby roads.' },
-    { name: 'The Old Archive', kind: 'Records', icon: 'book', npc: 'Oren Vale', text: 'A room of records and collections—some older than they should be.' }
-  ],
-  nearby: [
-    ['Whispering Woods', 'A forest providing timber, herbs, and tales of strange sounds.'],
-    ['Old Mill', 'An old mill near a stream; its work sometimes stops due to local troubles.'],
-    ['The Sunken Chapel', 'A partially submerged chapel with an uncertain history.'],
-    ['Ruins of Caer Veyra', 'Stone ruins believed to date back to before the modern kingdoms.'],
-    ['Blackstone Road', 'An important road linking Eldermere to other regions, though not always safe.']
-  ]
-};
-
-// Portrait presets for Eldermere's notable people (illustrative only).
-export const npcs = [
-  { name: 'Edric Halvern', role: 'Mayor of Eldermere', look: { skin: '#e0b48f', hair: '#8d8d8d', hairStyle: 'short', beard: 'short', eyes: '#4b6b8a', cloak: '#6b2f3a', bg: '#3a2a1e' } },
-  { name: 'Mara Venn', role: 'Keeper of The Broken Hour', look: { skin: '#c98e68', hair: '#7a2e1c', hairStyle: 'long', eyes: '#3d5a3a', cloak: '#7a5a2e', bg: '#3b2414' } },
-  { name: 'Borin Ashforge', role: 'Smith of Iron & Ember', look: { preset: 'Dwarf', hair: '#2f2a26', cloak: '#5a3a24', bg: '#40200f' } },
-  { name: 'Nib Tallow', role: 'The Wandering Flask', look: { preset: 'Halfling', hair: '#a5682f', cloak: '#4a6b3a', bg: '#2a3320' } },
-  { name: 'Sister Elowen', role: 'Sanctum of Dawn', look: { skin: '#f0cfae', hair: '#e8d9b0', hairStyle: 'hood', eyes: '#6b8fb0', cloak: '#e6dcc0', bg: '#4a3d1c', halo: true } },
-  { name: 'Garrick Holt', role: 'Captain of the Watch', look: { skin: '#a8714f', hair: '#1f1a17', hairStyle: 'short', beard: 'stubble', eyes: '#3a2a1a', cloak: '#3d4a5c', bg: '#1d2533', armor: true } },
-  { name: 'Oren Vale', role: 'Archivist of the Old Archive', look: { skin: '#d9a982', hair: '#cfcfcf', hairStyle: 'bald', beard: 'long', eyes: '#6a5a8a', cloak: '#3a2f5a', bg: '#231c33', glasses: true } }
-];
-
 export const factions = [
   { name: "Adventurers' Guild", icon: 'swords', text: 'A network connecting adventurers, job-givers, and communities. The Guild helps manage contracts, reputation, and assignments, though each local branch has its own policies.' },
   { name: "Crown's Wardens", icon: 'crown', text: "Guardians of the Crown's interests, including road security, investigations, and protection of Valdorian territory." },
@@ -171,49 +137,6 @@ export const gods = [
   { name: 'Solmira', domain: 'Goddess of knowledge, magic, and truth', symbol: 'eye', color: '#c58fe0' },
   { name: 'Drazeth', domain: 'God of war, strength, and honor', symbol: 'sword', color: '#e0705a' }
 ];
-
-export const magic = [
-  { name: 'Arcane', icon: 'rune', text: 'Magic studied through theory, practice, symbols, experimentation, and an understanding of magical structures.' },
-  { name: 'Divine', icon: 'sun', text: 'Magic tied to faith, divine power, vows, or a connection to sacred entities.' },
-  { name: 'Primal', icon: 'leaf', text: "Magic arising from a connection to nature, life, the elements, and the world's forces." },
-  { name: 'Chronomancy', icon: 'hourglass', rare: true, text: 'A rare and controversial field of magic involving the perception, manipulation, or anomalies of time. Not every temporal phenomenon is Chronomancy, and reliable knowledge of it is scarce.' }
-];
-
-export const artifactsText =
-  'Ancient relics may possess powers, functions, or purposes that remain unknown. Some are dangerous because their users do not understand the consequences of activation.';
-
-export const secrets = [
-  { name: 'Chronos Core', text: 'A mysterious source or structure tied to Chronos and the Sundering. Its true nature remains unknown to much of the world.' },
-  { name: 'The Architects', text: 'The Architects may not have been entirely wiped out. Evidence and relics suggest that some of their projects, consciousnesses, or purposes may still persist.' },
-  { name: 'Hollow Hours', text: 'A phenomenon that may erase, distort, or disrupt the relationship between events and memories. They are inconsistent and difficult to predict.' },
-  { name: 'Seven Seals', text: 'Seven seals associated with containing or safeguarding something connected to Chronos. Their existence, purpose, and locations are all mysteries.' },
-  { name: 'The First Dragon', text: 'Legends of the first dragon are connected to the primordial age. Different records regard it as a creature, a symbol, or a witness to far older history.' }
-];
-
-export const themes = [
-  ['Exploration', 'Travel into unmapped regions.'],
-  ['Monster Hunting', 'Threats troubling settlements.'],
-  ['Escort', 'People, goods, or important documents.'],
-  ['Investigation', 'Mysteries, rumors, and temporal phenomena.'],
-  ['Dungeon Delving', 'Ruins, underground chambers, and ancient sites.'],
-  ['Intrigue', 'Diplomacy and factional rivalries.'],
-  ['Relic Hunting', 'Seeking or recovering artifacts.']
-];
-
-export const campaign = {
-  title: 'The Lost Hour',
-  facts: [
-    ['Players', '5'],
-    ['Rules', 'D&D 5e (2014)'],
-    ['Levels', '1–3'],
-    ['Duration', '3–4 sessions'],
-    ['Start', 'Eldermere']
-  ],
-  text: [
-    "A strange occurrence begins to trouble Eldermere. Records, testimonies, and small events no longer seem to agree. Some residents feel they have lost time; others remember something that never happened. As adventurers investigate, they discover that a local problem may be tied to something buried deep beneath the town's history.",
-    'The Lost Hour is designed as an introduction to Chronosys: presenting Eldermere, several NPCs, a local conflict, exploration, and clues leading toward the mystery of Chronos.'
-  ]
-};
 
 export const closing = {
   title: 'A world waiting to be explored.',

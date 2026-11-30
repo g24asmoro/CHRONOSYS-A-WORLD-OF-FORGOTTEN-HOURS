@@ -5,12 +5,9 @@
     ['world', 'World'],
     ['history', 'History'],
     ['elarion', 'Elarion'],
-    ['eldermere', 'Eldermere'],
-    ['peoples', 'Peoples'],
+    ['species', 'Species'],
     ['factions', 'Factions'],
-    ['gods', 'Gods'],
-    ['magic', 'Magic'],
-    ['campaign', 'Campaign']
+    ['gods', 'Gods']
   ];
 
   let scrolled = $state(false);

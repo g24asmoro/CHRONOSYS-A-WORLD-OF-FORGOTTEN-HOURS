@@ -1,7 +1,7 @@
 <script>
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
-  import RaceModal from './RaceModal.svelte';
+  import SpeciesModal from './SpeciesModal.svelte';
   import { reveal } from '../reveal.js';
   import races from '../data/races.json';
   import { raceLore } from '../data/raceLore.js';
@@ -24,29 +24,29 @@
   );
 
   const filters = [
-    ['all', 'All Peoples'],
-    ['common', 'Common Peoples'],
-    ['other', 'Other Peoples']
+    ['all', 'All Species'],
+    ['common', 'Common Species'],
+    ['other', 'Other Species']
   ];
 </script>
 
-<section id="peoples">
+<section id="species">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">Peoples &amp; Races</span>
+      <span class="eyebrow">Species</span>
       <h2 class="section-title">Who Walks Elarion</h2>
-      <p>Nineteen peoples for player characters and NPCs. Rules follow D&amp;D 5e (2014); tap any portrait for traits and subraces.</p>
+      <p>Nineteen species for player characters and NPCs. Rules follow D&amp;D 5e (2014); tap any portrait for traits and subraces.</p>
     </div>
 
     <div class="controls">
-      <div class="seg" role="radiogroup" aria-label="Filter peoples">
+      <div class="seg" role="radiogroup" aria-label="Filter species">
         {#each filters as [id, label]}
           <button role="radio" aria-checked={filter === id} class:active={filter === id} onclick={() => (filter = id)}>{label}</button>
         {/each}
       </div>
       <label class="search">
         <Icon name="search" size={18} />
-        <input type="search" placeholder="Search race or trait…" bind:value={query} aria-label="Search races or traits" />
+        <input type="search" placeholder="Search species or trait…" bind:value={query} aria-label="Search species or traits" />
       </label>
     </div>
 
@@ -71,16 +71,16 @@
         {/each}
       </div>
     {:else}
-      <p class="empty">No peoples match “{query}”. The Hollow Hours may have swallowed them.</p>
+      <p class="empty">No species match “{query}”. The Hollow Hours may have swallowed them.</p>
     {/if}
 
     <p class="note">
-      Rules data sourced from <a href="https://2014.5e.tools/races.html" target="_blank" rel="noopener">5e.tools (2014)</a>. Portraits are original illustrations made for Chronosys.
+      Rules follow D&amp;D 5e (2014). Portraits are original illustrations made for Chronosys.
     </p>
   </div>
 </section>
 
-<RaceModal races={all} bind:index={openIndex} />
+<SpeciesModal races={all} bind:index={openIndex} />
 
 <style>
   .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-bottom: 28px; }

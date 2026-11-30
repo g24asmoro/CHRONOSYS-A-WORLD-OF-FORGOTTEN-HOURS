@@ -1,7 +1,7 @@
 <script>
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
-  import { sourceNames, raceUrl } from '../data/raceLore.js';
+  import { sourceNames } from '../data/raceLore.js';
 
   let { races, index = $bindable(-1) } = $props();
 
@@ -47,17 +47,14 @@
             <tr><th>Source</th><td>{sourceNames[race.source] ?? race.source}</td></tr>
           </tbody>
         </table>
-        <a class="btn btn-ghost full" href={raceUrl(race.name, race.source)} target="_blank" rel="noopener">
-          Full rules on 5e.tools <Icon name="external" size={16} />
-        </a>
       </div>
 
       <div class="right">
-        <span class="eyebrow">{race.group === 'common' ? 'Common People' : 'Other People'}</span>
+        <span class="eyebrow">{race.group === 'common' ? 'Common Species' : 'Other Species'}</span>
         <h2 id="race-title">{race.name}</h2>
         <p class="blurb">{race.blurb}</p>
 
-        <h3>Racial Traits</h3>
+        <h3>Species Traits</h3>
         {#if race.traits.length}
           <ul class="traits">
             {#each race.traits as t}
@@ -116,7 +113,6 @@
   tr:last-child td { border-bottom: 0; }
   th { border-bottom: 1px solid var(--line); }
   tr:last-child th { border-bottom: 0; }
-  .full { width: 100%; justify-content: center; font-size: 0.75rem; }
 
   h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 6px 0 8px; }
   .blurb { font-size: 1.25rem; font-style: italic; color: var(--parchment); }
