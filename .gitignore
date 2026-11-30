@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.log
 .vite
+
+# raw AI source renders (optimized copies live in public/species)
+dreamina-*.jpeg

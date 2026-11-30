@@ -1,6 +1,5 @@
 <script>
   import Icon from './Icon.svelte';
-  import Portrait from './Portrait.svelte';
   import { sourceNames } from '../data/raceLore.js';
   import { i18n } from '../i18n.svelte.js';
 
@@ -38,7 +37,7 @@
       <button class="x" onclick={close} aria-label={i18n.t.close}><Icon name="close" /></button>
 
       <div class="left">
-        {#key race.name}<div class="pic"><Portrait look={race.look} title={race.name} /></div>{/key}
+        {#key race.name}<div class="pic"><img src={race.imgLg} alt={race.name} width="960" height="1280" decoding="async" style="background: center / cover url({race.img})" /></div>{/key}
         <table>
           <tbody>
             <tr><th>{i18n.t.abilityScores}</th><td>{race.ability}</td></tr>
@@ -106,7 +105,8 @@
   .sheet { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 32px; position: relative; }
   .x { position: absolute; top: 14px; right: 14px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; color: var(--gold); z-index: 2; }
   .x:hover { border-color: var(--gold); }
-  .pic { animation: fade 0.4s ease; }
+  .pic { animation: fade 0.4s ease; overflow: hidden; border-radius: 12px; border: 1px solid rgba(217, 180, 90, 0.6); box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.5); aspect-ratio: 3 / 4; background: #1a1424; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @keyframes fade { from { opacity: 0; } }
   table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 1.05rem; }
   th { text-align: left; font-family: var(--display); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); padding: 8px 8px 8px 0; vertical-align: top; }

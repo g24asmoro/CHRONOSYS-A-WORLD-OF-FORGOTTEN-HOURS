@@ -1,6 +1,5 @@
 <script>
   import Icon from './Icon.svelte';
-  import Portrait from './Portrait.svelte';
   import SpeciesModal from './SpeciesModal.svelte';
   import { reveal } from '../reveal.js';
   import races from '../data/races.json';
@@ -8,7 +7,7 @@
   import { localizeSpecies } from '../data/species.id.js';
   import { i18n } from '../i18n.svelte.js';
 
-  const base = races.map((r) => ({ ...r, ...raceLore[r.name] }));
+  const base = races.map((r) => ({ ...r, ...raceLore[r.name], img: `./species/${r.name.toLowerCase()}-sm.webp`, imgLg: `./species/${r.name.toLowerCase()}.webp` }));
   const all = $derived(base.map((r) => localizeSpecies(r, i18n.lang)));
 
   let filter = $state('all');
@@ -57,7 +56,7 @@
       <div class="grid">
         {#each list as r (r.name)}
           <button class="race" onclick={() => (openIndex = all.indexOf(r))} aria-label={i18n.t.viewDetails(r.name)}>
-            <div class="art"><Portrait look={r.look} title={r.name} /></div>
+            <div class="art"><img src={r.img} alt="" width="540" height="720" loading="lazy" decoding="async" /></div>
             <div class="info">
               <div class="top">
                 <h3>{r.name}</h3>
@@ -109,8 +108,19 @@
   }
   @keyframes pop { from { opacity: 0; transform: scale(0.96); } }
   .race:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(217, 180, 90, 0.15); }
-  .art { padding: 14px 14px 0; transition: transform 0.4s; }
-  .race:hover .art { transform: scale(1.03); }
+  .art {
+    position: relative; margin: 12px 12px 0; aspect-ratio: 3 / 4; overflow: hidden;
+    border-radius: 10px; border: 1px solid rgba(217, 180, 90, 0.55);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+    background: #1a1424;
+  }
+  .art::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 65%, rgba(12, 9, 18, 0.55));
+    box-shadow: inset 0 0 0 1px rgba(255, 236, 190, 0.12);
+  }
+  .art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .race:hover .art img { transform: scale(1.05); }
   .info { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   h3 { margin: 0; font-size: 1.3rem; }
@@ -133,7 +143,7 @@
     .seg button { padding: 7px 10px; font-size: 0.7rem; }
     .search { width: 100%; }
     .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .art { padding: 8px 8px 0; }
+    .art { margin: 8px 8px 0; }
     .info { padding: 10px 10px 12px; gap: 4px; }
     .top { flex-direction: column; align-items: flex-start; gap: 4px; }
     h3 { font-size: 1.05rem; }
