@@ -39,3 +39,9 @@ src/
 
 Species rules follow D&D 5e (2014): PHB, VGM, EEPC, TTP, and ERLW.
 All illustrations are original SVG art. Dungeons & Dragons is a trademark of Wizards of the Coast. This is unofficial fan content.
+
+## Deployment
+
+Every push to `main` builds the site and deploys it to GitHub Pages via
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
