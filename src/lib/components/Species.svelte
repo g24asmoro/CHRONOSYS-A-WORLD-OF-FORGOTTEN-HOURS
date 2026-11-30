@@ -5,8 +5,11 @@
   import { reveal } from '../reveal.js';
   import races from '../data/races.json';
   import { raceLore } from '../data/raceLore.js';
+  import { localizeSpecies } from '../data/species.id.js';
+  import { i18n } from '../i18n.svelte.js';
 
-  const all = races.map((r) => ({ ...r, ...raceLore[r.name] }));
+  const base = races.map((r) => ({ ...r, ...raceLore[r.name] }));
+  const all = $derived(base.map((r) => localizeSpecies(r, i18n.lang)));
 
   let filter = $state('all');
   let query = $state('');
@@ -23,59 +26,59 @@
     )
   );
 
-  const filters = [
-    ['all', 'All Species'],
-    ['common', 'Common Species'],
-    ['other', 'Other Species']
-  ];
+  const filters = $derived([
+    ['all', i18n.t.filterAll],
+    ['common', i18n.t.filterCommon],
+    ['other', i18n.t.filterOther]
+  ]);
 </script>
 
 <section id="species">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">Species</span>
-      <h2 class="section-title">Who Walks Elarion</h2>
-      <p>Nineteen species for player characters and NPCs. Rules follow D&amp;D 5e (2014); tap any portrait for traits and subraces.</p>
+      <span class="eyebrow">{i18n.t.speciesEyebrow}</span>
+      <h2 class="section-title">{i18n.t.speciesTitle}</h2>
+      <p>{i18n.t.speciesIntro}</p>
     </div>
 
     <div class="controls">
-      <div class="seg" role="radiogroup" aria-label="Filter species">
+      <div class="seg" role="radiogroup" aria-label={i18n.t.filterLabel}>
         {#each filters as [id, label]}
           <button role="radio" aria-checked={filter === id} class:active={filter === id} onclick={() => (filter = id)}>{label}</button>
         {/each}
       </div>
       <label class="search">
         <Icon name="search" size={18} />
-        <input type="search" placeholder="Search species or trait…" bind:value={query} aria-label="Search species or traits" />
+        <input type="search" placeholder={i18n.t.searchPlaceholder} bind:value={query} aria-label={i18n.t.searchLabel} />
       </label>
     </div>
 
     {#if list.length}
       <div class="grid">
         {#each list as r (r.name)}
-          <button class="race" onclick={() => (openIndex = all.indexOf(r))} aria-label="View {r.name} details">
+          <button class="race" onclick={() => (openIndex = all.indexOf(r))} aria-label={i18n.t.viewDetails(r.name)}>
             <div class="art"><Portrait look={r.look} title={r.name} /></div>
             <div class="info">
               <div class="top">
                 <h3>{r.name}</h3>
-                <span class="tag" class:other={r.group === 'other'}>{r.group === 'common' ? 'Common' : 'Other'}</span>
+                <span class="tag" class:other={r.group === 'other'}>{r.group === 'common' ? i18n.t.common : i18n.t.other}</span>
               </div>
               <p>{r.blurb}</p>
               <div class="stats">
-                <span title="Ability Score Increase">{r.ability}</span>
-                <span title="Speed">{r.speed}</span>
-                <span title="Size">{r.size}</span>
+                <span title={i18n.t.asi}>{r.ability}</span>
+                <span title={i18n.t.speed}>{r.speed}</span>
+                <span title={i18n.t.size}>{r.size}</span>
               </div>
             </div>
           </button>
         {/each}
       </div>
     {:else}
-      <p class="empty">No species match “{query}”. The Hollow Hours may have swallowed them.</p>
+      <p class="empty">{i18n.t.noMatch(query)}</p>
     {/if}
 
     <p class="note">
-      Rules follow D&amp;D 5e (2014). Portraits are original illustrations made for Chronosys.
+      {i18n.t.speciesNote}
     </p>
   </div>
 </section>

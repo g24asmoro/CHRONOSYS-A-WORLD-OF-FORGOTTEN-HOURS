@@ -2,6 +2,7 @@
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
   import { sourceNames } from '../data/raceLore.js';
+  import { i18n } from '../i18n.svelte.js';
 
   let { races, index = $bindable(-1) } = $props();
 
@@ -34,27 +35,27 @@
 <dialog bind:this={dialog} onclose={close} onclick={(e) => e.target === dialog && close()} aria-labelledby="race-title">
   {#if race}
     <div class="sheet">
-      <button class="x" onclick={close} aria-label="Close"><Icon name="close" /></button>
+      <button class="x" onclick={close} aria-label={i18n.t.close}><Icon name="close" /></button>
 
       <div class="left">
         {#key race.name}<div class="pic"><Portrait look={race.look} title={race.name} /></div>{/key}
         <table>
           <tbody>
-            <tr><th>Ability Scores</th><td>{race.ability}</td></tr>
-            <tr><th>Size</th><td>{race.size}</td></tr>
-            <tr><th>Speed</th><td>{race.speed}</td></tr>
-            <tr><th>Darkvision</th><td>{race.darkvision ? `${race.darkvision} ft.` : '—'}</td></tr>
-            <tr><th>Source</th><td>{sourceNames[race.source] ?? race.source}</td></tr>
+            <tr><th>{i18n.t.abilityScores}</th><td>{race.ability}</td></tr>
+            <tr><th>{i18n.t.size}</th><td>{race.size}</td></tr>
+            <tr><th>{i18n.t.speed}</th><td>{race.speed}</td></tr>
+            <tr><th>{i18n.t.darkvision}</th><td>{race.darkvision ? `${race.darkvision} ${i18n.lang === 'id' ? 'kaki' : 'ft.'}` : '—'}</td></tr>
+            <tr><th>{i18n.t.source}</th><td>{sourceNames[race.source] ?? race.source}</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="right">
-        <span class="eyebrow">{race.group === 'common' ? 'Common Species' : 'Other Species'}</span>
+        <span class="eyebrow">{race.group === 'common' ? i18n.t.commonSpecies : i18n.t.otherSpecies}</span>
         <h2 id="race-title">{race.name}</h2>
         <p class="blurb">{race.blurb}</p>
 
-        <h3>Species Traits</h3>
+        <h3>{i18n.t.speciesTraits}</h3>
         {#if race.traits.length}
           <ul class="traits">
             {#each race.traits as t}
@@ -62,11 +63,11 @@
             {/each}
           </ul>
         {:else}
-          <p class="muted">No special base traits beyond ability scores — {race.subraces.length ? 'defining features come from the subrace or variant below.' : 'versatility is their gift.'}</p>
+          <p class="muted">{race.subraces.length ? i18n.t.noBaseTraitsSub : i18n.t.noBaseTraits}</p>
         {/if}
 
         {#if race.subraces.length}
-          <h3>{race.name === 'Human' ? 'Variant' : 'Subraces'}</h3>
+          <h3>{race.name === 'Human' ? i18n.t.variant : i18n.t.subraces}</h3>
           <div class="subtabs" role="tablist">
             {#each race.subraces as s, i}
               <button role="tab" aria-selected={sub === i} class:active={sub === i} onclick={() => (sub = i)}>{s.name}</button>
@@ -74,7 +75,7 @@
           </div>
           {@const s = race.subraces[sub] ?? race.subraces[0]}
           <div class="subbox">
-            <p class="asi"><span>Ability Scores</span> {s.ability}</p>
+            <p class="asi"><span>{i18n.t.abilityScores}</span> {s.ability}</p>
             <ul class="traits">
               {#each s.traits as t}
                 <li><strong>{t.name}.</strong> {t.text}</li>

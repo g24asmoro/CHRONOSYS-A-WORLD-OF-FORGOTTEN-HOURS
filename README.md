@@ -19,6 +19,7 @@ npm run preview  # preview the production build
 - **Elarion**: an interactive map of the five realms
 - **Species**: the 19 species from the setting, with a filter, search, and a detail dialog (traits and subraces)
 - **Factions and the Divine Six**
+- **EN / ID language switch** (choice is remembered in the browser)
 
 ## Structure
 

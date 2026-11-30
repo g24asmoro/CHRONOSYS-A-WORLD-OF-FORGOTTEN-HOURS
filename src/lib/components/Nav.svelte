@@ -1,14 +1,9 @@
 <script>
   import Icon from './Icon.svelte';
+  import LangSwitch from './LangSwitch.svelte';
+  import { i18n } from '../i18n.svelte.js';
 
-  const links = [
-    ['world', 'World'],
-    ['history', 'History'],
-    ['elarion', 'Elarion'],
-    ['species', 'Species'],
-    ['factions', 'Factions'],
-    ['gods', 'Gods']
-  ];
+  const links = ['world', 'history', 'elarion', 'species', 'factions', 'gods'];
 
   let scrolled = $state(false);
   let open = $state(false);
@@ -25,7 +20,7 @@
       },
       { rootMargin: '-45% 0px -50% 0px' }
     );
-    links.forEach(([id]) => {
+    links.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -49,17 +44,20 @@
       <span>Chronosys</span>
     </a>
 
-    <nav aria-label="Main">
+    <div class="right">
+    <nav aria-label={i18n.t.navLabel}>
       <ul>
-        {#each links as [id, label]}
-          <li><a href="#{id}" class:active={active === id} onclick={() => (open = false)}>{label}</a></li>
+        {#each links as id}
+          <li><a href="#{id}" class:active={active === id} onclick={() => (open = false)}>{i18n.t.nav[id]}</a></li>
         {/each}
       </ul>
     </nav>
+    <LangSwitch />
 
-    <button class="toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onclick={() => (open = !open)}>
+    <button class="toggle" aria-label={open ? i18n.t.closeMenu : i18n.t.openMenu} aria-expanded={open} onclick={() => (open = !open)}>
       <Icon name={open ? 'close' : 'menu'} />
     </button>
+    </div>
   </div>
 </header>
 
@@ -82,6 +80,7 @@
     color: var(--gold); text-decoration: none;
     font-family: var(--display); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 1rem;
   }
+  .right { display: flex; align-items: center; gap: 12px; }
   ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
   nav a {
     display: block; padding: 8px 12px; border-radius: 999px;

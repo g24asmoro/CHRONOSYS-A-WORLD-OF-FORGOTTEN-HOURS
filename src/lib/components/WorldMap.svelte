@@ -1,7 +1,9 @@
 <script>
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
-  import { regions } from '../data/world.js';
+  import { i18n } from '../i18n.svelte.js';
+
+  const regions = $derived(i18n.w.regions);
 
   const shapes = {
     valdoria: '120,250 170,180 260,200 340,230 380,300 400,390 360,470 280,520 190,500 130,430 95,340',
@@ -46,12 +48,12 @@
 <section id="elarion">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">The Continent</span>
+      <span class="eyebrow">{i18n.t.mapEyebrow}</span>
       <h2 class="section-title">Elarion</h2>
-      <p>Royal plains, mountain ranges, ancient forests, port cities, and frontier lands yet to be fully mapped. Select a realm to learn more.</p>
+      <p>{i18n.t.mapIntro}</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Realms of Elarion">
+    <div class="tabs" role="tablist" aria-label={i18n.t.realmsLabel}>
       {#each regions as r}
         <button role="tab" aria-selected={selected === r.id} class:active={selected === r.id} style="--c:{r.color}" onclick={() => (selected = r.id)}>
           <span class="dot"></span>{r.short}
@@ -61,7 +63,7 @@
 
     <div class="layout">
       <div class="map card" use:reveal>
-        <svg viewBox="40 40 920 620" role="group" aria-label="Illustrated map of Elarion">
+        <svg viewBox="40 40 920 620" role="group" aria-label={i18n.t.mapLabel}>
           <defs>
             <pattern id="waves" width="60" height="30" patternUnits="userSpaceOnUse">
               <path d="M0 15 q15 -10 30 0 t30 0" fill="none" stroke="#3f8fb0" stroke-opacity=".18" stroke-width="1.5" />
@@ -131,9 +133,6 @@
           <g pointer-events="none">
             {#each places as p}
               {@const on = selected === p.r}
-              {#if p.home}
-                <circle cx={p.x} cy={p.y} r="14" fill="none" stroke="#7fd3e6" stroke-width="2" class="ping" />
-              {/if}
               {#if p.cap}
                 <path d="M{p.x} {p.y - 9} l2.6 6 6.4.6-4.8 4.3 1.4 6.3-5.6-3.3-5.6 3.3 1.4-6.3-4.8-4.3 6.4-.6z" fill="#f4d98b" stroke="#1a1208" />
               {:else}
@@ -153,13 +152,13 @@
             <path d="M-44 0 L0 -7 L44 0 L0 7Z" fill="#d9b45a" fill-opacity=".45" />
             <text y="-50" text-anchor="middle" fill="#f4d98b" font-family="Cinzel" font-size="14">N</text>
           </g>
-          <text x="940" y="645" text-anchor="end" fill="#b3a891" font-size="13" font-style="italic" font-family="Cormorant Garamond">Illustrative map — maps of Elarion are often unreliable.</text>
+          <text x="940" y="645" text-anchor="end" fill="#b3a891" font-size="13" font-style="italic" font-family="Cormorant Garamond">{i18n.t.mapNote}</text>
         </svg>
       </div>
 
       {#key selected}
         <aside class="panel card" style="--c:{region.color}" aria-live="polite">
-          <span class="eyebrow">Realm</span>
+          <span class="eyebrow">{i18n.t.realm}</span>
           <h3>{region.name}</h3>
           <dl>
             {#each region.meta as [k, v]}
@@ -167,7 +166,7 @@
             {/each}
           </dl>
           <p>{region.text}</p>
-          <h4>Notable Places</h4>
+          <h4>{i18n.t.notablePlaces}</h4>
           <ul>
             {#each region.places as [n, t]}
               <li>
@@ -204,8 +203,6 @@
   .place-label.home { fill: #7fd3e6; font-size: 17px; }
   .region-label { font-family: Cinzel, serif; font-size: 19px; letter-spacing: 3px; fill: #f4d98b; opacity: 0.6; paint-order: stroke; stroke: #0b0912; stroke-width: 4px; }
   .region-label.on { opacity: 1; }
-  .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.2s ease-out infinite; }
-  @keyframes ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
 
   .panel { border-top: 4px solid var(--c); animation: in 0.45s ease; position: sticky; top: 90px; }
   @keyframes in { from { opacity: 0; transform: translateX(12px); } }

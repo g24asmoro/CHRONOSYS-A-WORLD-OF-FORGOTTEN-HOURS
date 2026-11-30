@@ -1,19 +1,19 @@
 <script>
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
-  import { factions, gods } from '../data/world.js';
+  import { i18n } from '../i18n.svelte.js';
 
 </script>
 
 <section id="factions">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">Organizations &amp; Factions</span>
-      <h2 class="section-title">Powers Behind the Kingdoms</h2>
-      <p>Guilds, wardens, scholars, and shadows—each with its own idea of what Elarion should become.</p>
+      <span class="eyebrow">{i18n.t.factionsEyebrow}</span>
+      <h2 class="section-title">{i18n.t.factionsTitle}</h2>
+      <p>{i18n.t.factionsIntro}</p>
     </div>
     <div class="factions">
-      {#each factions as f, i}
+      {#each i18n.w.factions as f, i}
         <article class="card faction" class:veiled={f.name === 'The Veiled Hand'} use:reveal={(i % 3) * 90}>
           <svg class="banner" viewBox="0 0 80 100" aria-hidden="true">
             <path d="M6 4 H74 V80 L40 96 L6 80Z" fill="#2a1f3a" stroke="#d9b45a" stroke-width="2" />
@@ -31,12 +31,12 @@
 <section id="gods" class="gods-sec">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">The Divine Six</span>
-      <h2 class="section-title">Gods of Elarion</h2>
-      <p>Six major deities worshiped across Elarion, whose names and traditions may vary by region.</p>
+      <span class="eyebrow">{i18n.t.godsEyebrow}</span>
+      <h2 class="section-title">{i18n.t.godsTitle}</h2>
+      <p>{i18n.t.godsIntro}</p>
     </div>
     <div class="gods">
-      {#each gods as g, i}
+      {#each i18n.w.gods as g, i}
         <article class="god" style="--c:{g.color}" use:reveal={(i % 3) * 90}>
           <div class="medallion">
             <svg viewBox="0 0 100 100" aria-hidden="true">

@@ -1,5 +1,5 @@
 <script>
-  import { tagline, openingQuote } from '../data/world.js';
+  import { i18n } from '../i18n.svelte.js';
 
   // Seeded PRNG so the scene is identical on every load.
   function rng(seed) {
@@ -109,17 +109,17 @@
   <div class="veil"></div>
 
   <div class="content container">
-    <p class="eyebrow fade" style="--d:.1s">A campaign setting for D&amp;D 5e (2014)</p>
+    <p class="eyebrow fade" style="--d:.1s">{i18n.t.heroEyebrow}</p>
     <h1 class="fade" style="--d:.25s">Chronosys</h1>
-    <p class="tagline fade" style="--d:.45s">{tagline}</p>
-    <blockquote class="fade" style="--d:.65s">“{openingQuote}”</blockquote>
+    <p class="tagline fade" style="--d:.45s">{i18n.w.tagline}</p>
+    <blockquote class="fade" style="--d:.65s">“{i18n.w.openingQuote}”</blockquote>
     <div class="cta fade" style="--d:.85s">
-      <a class="btn btn-primary" href="#world">Enter the World</a>
-      <a class="btn btn-ghost" href="#species">Meet the Species</a>
+      <a class="btn btn-primary" href="#world">{i18n.t.enterWorld}</a>
+      <a class="btn btn-ghost" href="#species">{i18n.t.meetSpecies}</a>
     </div>
   </div>
 
-  <a href="#world" class="scroll-hint" aria-label="Scroll to explore">
+  <a href="#world" class="scroll-hint" aria-label={i18n.t.scrollHint}>
     <span></span>
   </a>
 </section>

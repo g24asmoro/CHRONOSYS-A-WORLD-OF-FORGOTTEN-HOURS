@@ -1,20 +1,20 @@
 <script>
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
-  import { about, anomalies, eras } from '../data/world.js';
+  import { i18n } from '../i18n.svelte.js';
 </script>
 
 <section id="world">
   <div class="container about">
     <div use:reveal>
-      <span class="eyebrow">About the World</span>
-      <h2 class="section-title">Time Bears an Old Wound</h2>
-      {#each about as p, i}
+      <span class="eyebrow">{i18n.t.aboutEyebrow}</span>
+      <h2 class="section-title">{i18n.t.aboutTitle}</h2>
+      {#each i18n.w.about as p, i}
         <p class:lead={i === 0}>{p}</p>
       {/each}
     </div>
     <div class="anomalies">
-      {#each anomalies as a, i}
+      {#each i18n.w.anomalies as a, i}
         <article class="card anomaly" use:reveal={i * 100}>
           <span class="ic"><Icon name={a.icon} size={28} /></span>
           <h3>{a.title}</h3>
@@ -28,13 +28,13 @@
 <section id="history" class="history">
   <div class="container">
     <div class="section-head" use:reveal>
-      <span class="eyebrow">History of the World</span>
-      <h2 class="section-title">Four Ages of Elarion</h2>
-      <p>Records contradict one another. Some were lost, some censored—and some may have been deliberately altered.</p>
+      <span class="eyebrow">{i18n.t.historyEyebrow}</span>
+      <h2 class="section-title">{i18n.t.historyTitle}</h2>
+      <p>{i18n.t.historyIntro}</p>
     </div>
 
     <ol class="timeline">
-      {#each eras as era, i}
+      {#each i18n.w.eras as era, i}
         <li class:sundering={era.id === 'sundering'} use:reveal={i * 80}>
           <div class="marker"><span>{era.numeral}</span></div>
           <article class="card">

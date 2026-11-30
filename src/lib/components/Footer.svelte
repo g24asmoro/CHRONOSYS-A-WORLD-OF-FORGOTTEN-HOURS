@@ -1,7 +1,7 @@
 <script>
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
-  import { closing } from '../data/world.js';
+  import { i18n } from '../i18n.svelte.js';
 
   let showTop = $state(false);
   $effect(() => {
@@ -14,16 +14,14 @@
 <footer>
   <div class="container">
     <h2>Chronosys</h2>
-    <p class="tl">{closing.title}</p>
-    <p class="cl">{closing.text}</p>
+    <p class="tl">{i18n.w.closing.title}</p>
+    <p class="cl">{i18n.w.closing.text}</p>
     <div class="divider">✦</div>
-    <p class="fine">
-      Chronosys is a homebrew campaign setting for Dungeons &amp; Dragons 5th Edition (2014). Dungeons &amp; Dragons is a trademark of Wizards of the Coast. This is unofficial fan content.
-    </p>
+    <p class="fine">{i18n.t.fine}</p>
   </div>
 </footer>
 
-<a href="#top" class="to-top" class:show={showTop} aria-label="Back to top"><Icon name="up" size={20} /></a>
+<a href="#top" class="to-top" class:show={showTop} aria-label={i18n.t.backToTop}><Icon name="up" size={20} /></a>
 
 <style>
   footer { padding: 90px 0 60px; text-align: center; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, #050409); }
