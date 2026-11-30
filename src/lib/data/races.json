@@ -1,0 +1,767 @@
+[
+ {
+  "name": "Human",
+  "source": "PHB",
+  "ability": "All +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [],
+  "subraces": [
+   {
+    "name": "Variant",
+    "ability": "2 of choice +1",
+    "traits": [
+     {
+      "name": "Skills",
+      "text": "You gain proficiency in one skill of your choice."
+     },
+     {
+      "name": "Feat",
+      "text": "You gain one feat of your choice."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Elf",
+  "source": "PHB",
+  "ability": "DEX +2",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Accustomed to twilit forests and the night sky, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Keen Senses",
+    "text": "You have proficiency in the Perception skill."
+   },
+   {
+    "name": "Fey Ancestry",
+    "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+   },
+   {
+    "name": "Trance",
+    "text": "Elves don't need to sleep. Instead, they meditate deeply, remaining semiconscious, for 4 hours a day."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "High",
+    "ability": "INT +1",
+    "traits": [
+     {
+      "name": "Elf Weapon Training",
+      "text": "You have proficiency with the longsword, shortsword, shortbow, and longbow."
+     },
+     {
+      "name": "Cantrip",
+      "text": "You know one cantrip of your choice from the wizard spell list."
+     },
+     {
+      "name": "Extra Language",
+      "text": "You can speak, read, and write one extra language of your choosing."
+     }
+    ]
+   },
+   {
+    "name": "Wood",
+    "ability": "WIS +1",
+    "traits": [
+     {
+      "name": "Elf Weapon Training",
+      "text": "You have proficiency with the longsword, shortsword, shortbow, and longbow."
+     },
+     {
+      "name": "Fleet of Foot",
+      "text": "Your base walking speed increases to 35 feet."
+     },
+     {
+      "name": "Mask of the Wild",
+      "text": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+     }
+    ]
+   },
+   {
+    "name": "Drow",
+    "ability": "CHA +1",
+    "traits": [
+     {
+      "name": "Superior Darkvision",
+      "text": "Accustomed to the depths of the Underdark, you have superior vision in dark and dim conditions."
+     },
+     {
+      "name": "Sunlight Sensitivity",
+      "text": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight."
+     },
+     {
+      "name": "Drow Magic",
+      "text": "You know the dancing lights cantrip. When you reach 3rd level, you can cast the faerie fire spell once with this trait; you regain the ability to cast it when you finish a long rest."
+     },
+     {
+      "name": "Drow Weapon Training",
+      "text": "You have proficiency with rapiers, shortswords, and hand crossbows."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dwarf",
+  "source": "PHB",
+  "ability": "CON +2",
+  "size": "Medium",
+  "speed": "25 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Accustomed to life underground, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Dwarven Resilience",
+    "text": "You have advantage on saving throws against poison, and you have resistance against poison damage."
+   },
+   {
+    "name": "Dwarven Combat Training",
+    "text": "You have proficiency with the battleaxe, handaxe, light hammer, and warhammer."
+   },
+   {
+    "name": "Tool Proficiency",
+    "text": "You gain proficiency with the artisan's tools of your choice: Smith's tools, brewer's supplies, or mason's tools."
+   },
+   {
+    "name": "Stonecunning",
+    "text": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "Hill",
+    "ability": "WIS +1",
+    "traits": [
+     {
+      "name": "Dwarven Toughness",
+      "text": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+     }
+    ]
+   },
+   {
+    "name": "Mountain",
+    "ability": "STR +2",
+    "traits": [
+     {
+      "name": "Dwarven Armor Training",
+      "text": "You have proficiency with light and medium armor."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Halfling",
+  "source": "PHB",
+  "ability": "DEX +2",
+  "size": "Small",
+  "speed": "25 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Lucky",
+    "text": "When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll."
+   },
+   {
+    "name": "Brave",
+    "text": "You have advantage on saving throws against being frightened."
+   },
+   {
+    "name": "Halfling Nimbleness",
+    "text": "You can move through the space of any creature that is of a size larger than yours."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "Lightfoot",
+    "ability": "CHA +1",
+    "traits": [
+     {
+      "name": "Naturally Stealthy",
+      "text": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you."
+     }
+    ]
+   },
+   {
+    "name": "Stout",
+    "ability": "CON +1",
+    "traits": [
+     {
+      "name": "Stout Resilience",
+      "text": "You have advantage on saving throws against poison, and you have resistance against poison damage."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gnome",
+  "source": "PHB",
+  "ability": "INT +2",
+  "size": "Small",
+  "speed": "25 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Accustomed to life underground, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Gnome Cunning",
+    "text": "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "Forest",
+    "ability": "DEX +1",
+    "traits": [
+     {
+      "name": "Natural Illusionist",
+      "text": "You know the minor illusion cantrip. Intelligence is your spellcasting ability for it."
+     },
+     {
+      "name": "Speak with Small Beasts",
+      "text": "Through sounds and gestures, you can communicate simple ideas with Small or smaller beasts."
+     }
+    ]
+   },
+   {
+    "name": "Rock",
+    "ability": "CON +1",
+    "traits": [
+     {
+      "name": "Artificer's Lore",
+      "text": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply."
+     },
+     {
+      "name": "Tinker",
+      "text": "You have proficiency with artisan's tools (tinker's tools)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragonborn",
+  "source": "PHB",
+  "ability": "STR +2, CHA +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Draconic Ancestry",
+    "text": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table."
+   },
+   {
+    "name": "Breath Weapon",
+    "text": "You can use your action to exhale destructive energy."
+   },
+   {
+    "name": "Damage Resistance",
+    "text": "You have resistance to the damage type associated with your draconic ancestry."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Tiefling",
+  "source": "PHB",
+  "ability": "INT +1, CHA +2",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Thanks to your infernal heritage, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Hellish Resistance",
+    "text": "You have resistance to fire damage."
+   },
+   {
+    "name": "Infernal Legacy",
+    "text": "You know the thaumaturgy cantrip. Once you reach 3rd level, you can cast the hellish rebuke spell as a 2nd-level spell with this trait; you regain the ability to cast it when you finish a long rest."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Half-Orc",
+  "source": "PHB",
+  "ability": "STR +2, CON +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Thanks to your orc blood, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Menacing",
+    "text": "You gain proficiency in the Intimidation skill."
+   },
+   {
+    "name": "Relentless Endurance",
+    "text": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead."
+   },
+   {
+    "name": "Savage Attacks",
+    "text": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Aasimar",
+  "source": "VGM",
+  "ability": "CHA +2",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Blessed with a radiant soul, your vision can easily cut through darkness."
+   },
+   {
+    "name": "Celestial Resistance",
+    "text": "You have resistance to necrotic damage and radiant damage."
+   },
+   {
+    "name": "Healing Hands",
+    "text": "As an action, you can touch a creature and cause it to regain a number of hit points equal to your level."
+   },
+   {
+    "name": "Light Bearer",
+    "text": "You know the light cantrip. Charisma is your spellcasting ability for it."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "Protector",
+    "ability": "WIS +1",
+    "traits": [
+     {
+      "name": "Radiant Soul",
+      "text": "Starting at 3rd level, you can use your action to unleash the divine energy within yourself, causing your eyes to glimmer and two luminous, incorporeal wings to sprout from your back."
+     }
+    ]
+   },
+   {
+    "name": "Scourge",
+    "ability": "CON +1",
+    "traits": [
+     {
+      "name": "Radiant Consumption",
+      "text": "Starting at 3rd level, you can use your action to unleash the divine energy within yourself, causing a searing light to radiate from you, pour out of your eyes and mouth, and threaten to char you."
+     }
+    ]
+   },
+   {
+    "name": "Fallen",
+    "ability": "STR +1",
+    "traits": [
+     {
+      "name": "Necrotic Shroud",
+      "text": "Starting at 3rd level, you can use your action to unleash the divine energy within yourself, causing your eyes to turn into pools of darkness and two skeletal, ghostly, flightless wings to sprout from your back."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Tabaxi",
+  "source": "VGM",
+  "ability": "DEX +2, CHA +1",
+  "size": "Medium",
+  "speed": "30 ft., climb 20 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "You have a cat's keen senses, especially in the dark."
+   },
+   {
+    "name": "Feline Agility",
+    "text": "Your reflexes and agility allow you to move with a burst of speed."
+   },
+   {
+    "name": "Cat's Claws",
+    "text": "Because of your claws, you have a climbing speed of 20 feet."
+   },
+   {
+    "name": "Cat's Talents",
+    "text": "You have proficiency in the Perception and Stealth skills."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Firbolg",
+  "source": "VGM",
+  "ability": "STR +1, WIS +2",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Firbolg Magic",
+    "text": "You can cast detect magic and disguise self with this trait, using Wisdom as your spellcasting ability for them."
+   },
+   {
+    "name": "Hidden Step",
+    "text": "As a bonus action, you can magically turn invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw."
+   },
+   {
+    "name": "Powerful Build",
+    "text": "You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift."
+   },
+   {
+    "name": "Speech of Beast and Leaf",
+    "text": "You have the ability to communicate in a limited manner with beasts and plants."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Kenku",
+  "source": "VGM",
+  "ability": "DEX +2, WIS +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Expert Forgery",
+    "text": "You can duplicate other creatures' handwriting and craftwork."
+   },
+   {
+    "name": "Kenku Training",
+    "text": "You are proficient in your choice of two of the following skills: Acrobatics, Deception, Stealth, and Sleight of Hand."
+   },
+   {
+    "name": "Mimicry",
+    "text": "You can mimic sounds you have heard, including voices."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Goblin",
+  "source": "VGM",
+  "ability": "DEX +2, CON +1",
+  "size": "Small",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light."
+   },
+   {
+    "name": "Fury of the Small",
+    "text": "When you damage a creature with an attack or a spell and the creature's size is larger than yours, you can cause the attack or spell to deal extra damage to the creature."
+   },
+   {
+    "name": "Nimble Escape",
+    "text": "You can take the Disengage or Hide action as a bonus action on each of your turns."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Orc",
+  "source": "VGM",
+  "ability": "STR +2, CON +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light."
+   },
+   {
+    "name": "Aggressive",
+    "text": "As a bonus action, you can move up to your movement speed toward a hostile creature you can see or hear."
+   },
+   {
+    "name": "Primal Intuition",
+    "text": "You have proficiency in two of the following skills of your choice: Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival."
+   },
+   {
+    "name": "Powerful Build",
+    "text": "You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Goliath",
+  "source": "VGM",
+  "ability": "STR +2, CON +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Natural Athlete",
+    "text": "You have proficiency in the Athletics skill."
+   },
+   {
+    "name": "Stone's Endurance",
+    "text": "You can focus yourself to occasionally shrug off injury."
+   },
+   {
+    "name": "Powerful Build",
+    "text": "You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift."
+   },
+   {
+    "name": "Mountain Born",
+    "text": "You have resistance to cold damage. You're also acclimated to high altitude, including elevations above 20,000 feet."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Genasi",
+  "source": "EEPC",
+  "ability": "CON +2 (+1 by element)",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [],
+  "subraces": [
+   {
+    "name": "Air",
+    "ability": "DEX +1",
+    "traits": [
+     {
+      "name": "Unending Breath",
+      "text": "You can hold your breath indefinitely while you're not incapacitated."
+     },
+     {
+      "name": "Mingle with the Wind",
+      "text": "You can cast the levitate spell once with this trait, requiring no material components, and you regain the ability to cast it this way when you finish a long rest."
+     }
+    ]
+   },
+   {
+    "name": "Earth",
+    "ability": "STR +1",
+    "traits": [
+     {
+      "name": "Earth Walk",
+      "text": "You can move across difficult terrain made of earth or stone without expending extra movement."
+     },
+     {
+      "name": "Merge with Stone",
+      "text": "You can cast the pass without trace spell once with this trait, requiring no material components, and you regain the ability to cast it this way when you finish a long rest."
+     }
+    ]
+   },
+   {
+    "name": "Fire",
+    "ability": "INT +1",
+    "traits": [
+     {
+      "name": "Darkvision",
+      "text": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light."
+     },
+     {
+      "name": "Fire Resistance",
+      "text": "You have resistance to fire damage."
+     },
+     {
+      "name": "Reach to the Blaze",
+      "text": "You know the produce flame cantrip. Once you reach 3rd level, you can cast the burning hands spell once with this trait as a 1st-level spell, and you regain the ability to cast it this way when you finish a long rest."
+     }
+    ]
+   },
+   {
+    "name": "Water",
+    "ability": "WIS +1",
+    "traits": [
+     {
+      "name": "Acid Resistance",
+      "text": "You have resistance to acid damage."
+     },
+     {
+      "name": "Amphibious",
+      "text": "You can breathe air and water."
+     },
+     {
+      "name": "Swim",
+      "text": "You have a swimming speed of 30 feet."
+     },
+     {
+      "name": "Call to the Wave",
+      "text": "You know the shape water cantrip. When you reach 3rd level, you can cast the create or destroy water spell as a 2nd-level spell once with this trait, and you regain the ability to cast it this way when you finish a long rest. Constitutio…"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Tortle",
+  "source": "TTP",
+  "ability": "STR +2, WIS +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Claws",
+    "text": "Your claws are natural weapons, which you can use to make unarmed strikes."
+   },
+   {
+    "name": "Hold Breath",
+    "text": "You can hold your breath for up to 1 hour at a time."
+   },
+   {
+    "name": "Natural Armor",
+    "text": "Due to your shell and the shape of your body, you are ill-suited to wearing armor."
+   },
+   {
+    "name": "Shell Defense",
+    "text": "You can withdraw into your shell as an action."
+   },
+   {
+    "name": "Survival Instinct",
+    "text": "You gain proficiency in the Survival skill."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Lizardfolk",
+  "source": "VGM",
+  "ability": "CON +2, WIS +1",
+  "size": "Medium",
+  "speed": "30 ft., swim 30 ft.",
+  "darkvision": 0,
+  "traits": [
+   {
+    "name": "Swim Speed",
+    "text": "You have a swimming speed of 30 feet."
+   },
+   {
+    "name": "Bite",
+    "text": "Your fanged maw is a natural weapon, which you can use to make unarmed strikes."
+   },
+   {
+    "name": "Cunning Artisan",
+    "text": "As part of a short rest, you can harvest bone and hide from a slain beast, construct, dragon, monstrosity, or plant creature of size small or larger to create one of the following items: a shield, a club, a javelin, or 1d4 darts or blowg…"
+   },
+   {
+    "name": "Hold Breath",
+    "text": "You can hold your breath for up to 15 minutes at a time."
+   },
+   {
+    "name": "Hunter's Lore",
+    "text": "You gain proficiency with two of the following skills of your choice: Animal Handling, Nature, Perception, Stealth, and Survival."
+   },
+   {
+    "name": "Natural Armor",
+    "text": "You have tough, scaly skin. When you aren't wearing armor, your AC is 13 + your Dexterity modifier."
+   },
+   {
+    "name": "Hungry Jaws",
+    "text": "In battle, you can throw yourself into a vicious feeding frenzy."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Shifter",
+  "source": "ERLW",
+  "ability": "By subrace",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "You have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Shifting",
+    "text": "As a bonus action, you can assume a more bestial appearance."
+   }
+  ],
+  "subraces": [
+   {
+    "name": "Beasthide",
+    "ability": "STR +1, CON +2",
+    "traits": [
+     {
+      "name": "Natural Athlete",
+      "text": "You have proficiency in the Athletics skill."
+     },
+     {
+      "name": "Shifting Feature",
+      "text": "Whenever you shift, you gain 1d6 additional temporary hit points."
+     }
+    ]
+   },
+   {
+    "name": "Longtooth",
+    "ability": "STR +2, DEX +1",
+    "traits": [
+     {
+      "name": "Fierce",
+      "text": "You have proficiency in the Intimidation skill."
+     },
+     {
+      "name": "Shifting Feature",
+      "text": "While shifted, you can use your elongated fangs to make an unarmed strike as a bonus action."
+     }
+    ]
+   },
+   {
+    "name": "Swiftstride",
+    "ability": "DEX +2, CHA +1",
+    "traits": [
+     {
+      "name": "Graceful",
+      "text": "You have proficiency in the Acrobatics skill."
+     },
+     {
+      "name": "Shifting Feature",
+      "text": "While shifted, your walking speed increases by 10 feet."
+     }
+    ]
+   },
+   {
+    "name": "Wildhunt",
+    "ability": "DEX +1, WIS +2",
+    "traits": [
+     {
+      "name": "Natural Tracker",
+      "text": "You have proficiency in the Survival skill."
+     },
+     {
+      "name": "Shifting Feature",
+      "text": "While shifted, you have advantage on Wisdom checks, and no creature within 30 feet of you can make an attack roll with advantage against you, unless you're incapacitated."
+     }
+    ]
+   }
+  ]
+ }
+]
