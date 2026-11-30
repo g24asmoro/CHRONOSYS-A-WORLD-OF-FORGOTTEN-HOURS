@@ -33,7 +33,7 @@ export const eras = [
     id: 'sundering',
     numeral: 'III',
     name: 'The Sundering of Hours',
-    text: 'A grand experiment by the Architects ended in catastrophe—a calamity that destroyed the heart of their civilization and left behind temporal anomalies. Historical records contradict one another; some were lost, some censored, and others may have been deliberately altered.'
+    text: 'A grand experiment by the Architects ended in catastrophe—a calamity that destroyed the heart of their civilization and left behind temporal anomalies. Historical records contradict one another, some were lost, some censored, and others may have been deliberately altered.'
   },
   {
     id: 'kingdoms',

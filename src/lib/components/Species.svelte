@@ -118,7 +118,28 @@
   .tag.other { background: rgba(127, 211, 230, 0.12); color: var(--arcane); }
   .info p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; flex: 1; }
   .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .stats span { font-size: 0.9rem; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--parchment); }
+  .stats span {
+    font-family: var(--display); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.06em;
+    font-variant-numeric: lining-nums tabular-nums;
+    padding: 4px 9px; border-radius: 4px; line-height: 1.2;
+    border: 1px solid rgba(217, 180, 90, 0.45); background: rgba(217, 180, 90, 0.08); color: var(--gold-2);
+  }
   .empty { text-align: center; color: var(--muted); font-style: italic; padding: 40px 0; }
   .note { text-align: center; color: var(--muted); font-size: 1rem; margin-top: 32px; }
+
+  @media (max-width: 640px) {
+    .controls { justify-content: center; }
+    .seg { width: 100%; justify-content: center; }
+    .seg button { padding: 7px 10px; font-size: 0.7rem; }
+    .search { width: 100%; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .art { padding: 8px 8px 0; }
+    .info { padding: 10px 10px 12px; gap: 4px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 4px; }
+    h3 { font-size: 1.05rem; }
+    .tag { font-size: 0.55rem; padding: 2px 6px; }
+    .info p { font-size: 0.92rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .stats { gap: 4px; margin-top: 4px; }
+    .stats span { font-size: 0.68rem; padding: 3px 6px; }
+  }
 </style>

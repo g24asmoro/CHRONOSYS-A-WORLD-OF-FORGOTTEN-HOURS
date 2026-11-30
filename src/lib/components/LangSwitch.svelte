@@ -25,7 +25,7 @@
     grid-template-columns: 1fr 1fr;
     padding: 3px;
     border-radius: 999px;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(217, 180, 90, 0.55);
     background: rgba(0, 0, 0, 0.35);
     flex: none;
   }

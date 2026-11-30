@@ -11,6 +11,8 @@ export const ui = {
     enterWorld: 'Enter the World',
     meetSpecies: 'Meet the Species',
     scrollHint: 'Scroll to explore',
+    exploreRealm: 'Explore the realm of Elarion',
+    mapZoom: 'Open full map',
 
     aboutEyebrow: 'About the World',
     aboutTitle: 'Time Bears an Old Wound',
@@ -22,13 +24,14 @@ export const ui = {
     mapIntro: 'Royal plains, mountain ranges, ancient forests, port cities, and frontier lands yet to be fully mapped. Select a realm to learn more.',
     realmsLabel: 'Realms of Elarion',
     mapLabel: 'Illustrated map of Elarion',
-    mapNote: 'Illustrative map — maps of Elarion are often unreliable.',
+    legendCapital: 'Capital',
+    legendPlace: 'Notable place',
     realm: 'Realm',
     notablePlaces: 'Notable Places',
 
     speciesEyebrow: 'Species',
     speciesTitle: 'Who Walks Elarion',
-    speciesIntro: 'Nineteen species for player characters and NPCs. Rules follow D&D 5e (2014); tap any portrait for traits and subraces.',
+    speciesIntro: 'Nineteen species for player characters and NPCs. Rules follow D&D 5e (2014). tap any portrait for traits and subraces.',
     filterAll: 'All Species',
     filterCommon: 'Common Species',
     filterOther: 'Other Species',
@@ -63,6 +66,7 @@ export const ui = {
     godsTitle: 'Gods of Elarion',
     godsIntro: 'Six major deities worshiped across Elarion, whose names and traditions may vary by region.',
 
+    madeBy: 'Crafted by',
     fine: 'Chronosys is a homebrew campaign setting for Dungeons & Dragons 5th Edition (2014). Dungeons & Dragons is a trademark of Wizards of the Coast. This is unofficial fan content.',
     backToTop: 'Back to top'
   },
@@ -78,6 +82,8 @@ export const ui = {
     enterWorld: 'Masuki Dunia',
     meetSpecies: 'Kenali Spesiesnya',
     scrollHint: 'Gulir untuk menjelajah',
+    exploreRealm: 'Jelajahi wilayah Elarion',
+    mapZoom: 'Buka peta penuh',
 
     aboutEyebrow: 'Tentang Dunia',
     aboutTitle: 'Waktu Menyimpan Luka Lama',
@@ -89,7 +95,8 @@ export const ui = {
     mapIntro: 'Dataran kerajaan, pegunungan, hutan purba, kota pelabuhan, dan tanah perbatasan yang belum sepenuhnya terpetakan. Pilih sebuah wilayah untuk mengenalnya.',
     realmsLabel: 'Wilayah-wilayah Elarion',
     mapLabel: 'Peta ilustrasi Elarion',
-    mapNote: 'Peta ilustrasi — peta Elarion sering kali tidak dapat dipercaya.',
+    legendCapital: 'Ibu kota',
+    legendPlace: 'Tempat penting',
     realm: 'Wilayah',
     notablePlaces: 'Tempat Penting',
 
@@ -130,6 +137,7 @@ export const ui = {
     godsTitle: 'Para Dewa Elarion',
     godsIntro: 'Enam dewa utama yang dipuja di seluruh Elarion; nama dan tradisinya dapat berbeda di tiap daerah.',
 
+    madeBy: 'Dibuat oleh',
     fine: 'Chronosys adalah latar kampanye buatan sendiri (homebrew) untuk Dungeons & Dragons Edisi ke-5 (2014). Dungeons & Dragons adalah merek dagang Wizards of the Coast. Ini adalah konten penggemar tidak resmi.',
     backToTop: 'Kembali ke atas'
   }

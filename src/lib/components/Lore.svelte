@@ -87,10 +87,17 @@
   @media (max-width: 960px) {
     .gods { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 560px) {
-    .gods { grid-template-columns: 1fr; }
-    .faction { padding-left: 24px; padding-top: 120px; }
-    .banner { left: 24px; }
-    .emblem { left: 44px; }
+  @media (max-width: 640px) {
+    .factions { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faction { padding: 96px 12px 16px; min-height: 0; text-align: center; }
+    .banner { left: 50%; top: 14px; width: 56px; margin-left: -28px; }
+    .emblem { left: 50%; top: 33px; margin-left: -15px; }
+    .faction h3 { font-size: 0.98rem; }
+    .faction p { font-size: 0.92rem; line-height: 1.35; }
+    .gods { gap: 18px 10px; }
+    .god { padding: 4px; }
+    .medallion { width: 110px; height: 110px; }
+    .god h3 { font-size: 1.2rem; }
+    .god p { font-size: 0.95rem; }
   }
 </style>
