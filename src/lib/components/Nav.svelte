@@ -3,31 +3,27 @@
   import LangSwitch from './LangSwitch.svelte';
   import { i18n } from '../i18n.svelte.js';
 
-  const links = ['world', 'history', 'elarion', 'species', 'shop', 'factions', 'gods'];
+  let { page = 'home' } = $props();
+  const home = page === 'home';
+
+  // One link per page. "World" is the landing page (history, map, factions, gods).
+  const links = [
+    { id: 'world', href: './index.html' },
+    { id: 'species', href: './species.html' },
+    { id: 'shop', href: './shop.html' },
+    { id: 'chronicle', href: './chronicle.html' }
+  ];
+  const active = page === 'home' ? 'world' : page;
+  const hrefOf = (l) => (l.id === 'world' && home ? '#top' : l.href);
 
   let scrolled = $state(false);
   let open = $state(false);
-  let active = $state('');
 
   $effect(() => {
     const onScroll = () => (scrolled = window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) active = e.target.id;
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    links.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      io.disconnect();
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   });
 </script>
 
@@ -35,15 +31,15 @@
 
 <header class:scrolled class:open>
   <div class="bar">
-    <a href="#top" class="brand" onclick={() => (open = false)}>
+    <a href={home ? '#top' : './index.html'} class="brand" onclick={() => (open = false)}>
       <img src="./logo.webp" alt="" width="54" height="54" />
       <span>Chronosys</span>
     </a>
 
     <nav aria-label={i18n.t.navLabel}>
       <ul>
-        {#each links as id}
-          <li><a href="#{id}" class:active={active === id} onclick={() => (open = false)}>{i18n.t.nav[id]}</a></li>
+        {#each links as l}
+          <li><a href={hrefOf(l)} class:active={active === l.id} aria-current={active === l.id ? 'page' : undefined} onclick={() => (open = false)}>{i18n.t.nav[l.id]}</a></li>
         {/each}
       </ul>
     </nav>
@@ -101,8 +97,8 @@
   }
   li { display: flex; align-items: center; }
   nav a {
-    position: relative; display: block; padding: 9px 15px;
-    font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.06em;
+    position: relative; display: block; padding: 9px 20px;
+    font-family: var(--display); font-size: 0.98rem; letter-spacing: 0.06em;
     color: #d9cdb2; text-decoration: none; transition: color 0.2s;
   }
   nav a:hover { color: var(--gold-2); }
@@ -121,7 +117,7 @@
   .right { display: flex; align-items: center; gap: 12px; justify-self: end; }
   .toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px; color: var(--gold); cursor: pointer; }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 760px) {
     .bar { grid-template-columns: 1fr auto; height: 68px; }
     .brand { font-size: 1.3rem; }
     .brand img { width: 46px; height: 46px; }

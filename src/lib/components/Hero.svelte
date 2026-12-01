@@ -62,7 +62,7 @@
     <blockquote class="fade" style="--d:.6s">“{i18n.w.openingQuote}”</blockquote>
     <div class="cta fade" style="--d:.8s">
       <a class="btn-plaque" href="#world">{i18n.t.enterWorld} <span aria-hidden="true">›</span></a>
-      <a class="btn-plaque dark" href="#species">{i18n.t.meetSpecies}</a>
+      <a class="btn-plaque dark" href="./species.html">{i18n.t.meetSpecies}</a>
     </div>
   </div>
 

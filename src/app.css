@@ -162,3 +162,12 @@ section { padding: clamp(28px, 4vw, 48px) 0; position: relative; }
 .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); }
 .ornament::before, .ornament::after { content: ''; height: 1px; width: min(18vw, 140px); background: linear-gradient(90deg, transparent, var(--gold)); }
 .ornament::after { transform: scaleX(-1); }
+
+/* Standalone pages (Shop, Chronicle): clear the fixed nav, add a soft glow */
+.subpage {
+  padding-top: 84px;
+  min-height: 70vh;
+  background:
+    radial-gradient(900px 420px at 50% 0%, rgba(217, 180, 90, 0.12), transparent 70%),
+    radial-gradient(700px 500px at 100% 20%, rgba(127, 211, 230, 0.05), transparent 70%);
+}

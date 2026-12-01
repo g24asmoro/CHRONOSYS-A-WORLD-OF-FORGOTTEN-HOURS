@@ -2,6 +2,7 @@
   import Icon from './Icon.svelte';
   import { reveal } from '../reveal.js';
   import { i18n } from '../i18n.svelte.js';
+  import { placeRaces } from '../data/placeRaces.js';
 
   const regions = $derived(i18n.w.regions);
 
@@ -76,6 +77,16 @@
     focusPin = -1;
   }
 </script>
+
+{#snippet peoples(name)}
+  {#if placeRaces[name]}
+    <span class="peoples">
+      {#each placeRaces[name] as r, k}
+        <span class="race-chip" class:majority={k === 0} title={k === 0 ? i18n.t.majority : undefined}>{#if k === 0}★ {/if}{r}</span>
+      {/each}
+    </span>
+  {/if}
+{/snippet}
 
 <section id="elarion" class="elarion">
   <div class="container wide">
@@ -186,6 +197,9 @@
             {#each region.meta as [k, v]}
               <div><dt>{k}</dt><dd>{v}</dd></div>
             {/each}
+            {#if placeRaces[capitalName]}
+              <div><dt>{i18n.t.peoples}</dt><dd>{@render peoples(capitalName)}</dd></div>
+            {/if}
           </dl>
           <div class="sep" aria-hidden="true"></div>
           <p>{region.text}</p>
@@ -200,7 +214,7 @@
                 onmouseleave={() => (focusPin = -1)}
               >
                 <span class="thumb" style={thumb(p)}><span class="dotmark"></span></span>
-                <div><strong>{n}</strong><span>{t}</span></div>
+                <div><strong>{n}</strong><span>{t}</span>{@render peoples(n)}</div>
               </li>
             {/each}
           </ul>
@@ -351,8 +365,21 @@
   li.focus .thumb { border-color: var(--gold-2); }
   li div { display: flex; flex-direction: column; line-height: 1.3; }
   li strong { color: #f4d98b; font-size: 1.12rem; }
-  li span { color: var(--muted); font-size: 1.02rem; }
+  li div > span:not(.peoples) { color: var(--muted); font-size: 1.02rem; }
 
+  .peoples { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  li .peoples { margin-top: 7px; }
+  .race-chip {
+    display: inline-block; padding: 2px 7px; border-radius: 4px; line-height: 1.25;
+    font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.05em; font-weight: 700;
+    color: #cbbf9f; border: 1px solid rgba(217, 180, 90, 0.22); background: rgba(255, 255, 255, 0.03);
+  }
+  .race-chip.majority {
+    color: #2a1a0c; border-color: #f4d98b;
+    background: linear-gradient(180deg, #f6dc92, #c99a45);
+    box-shadow: 0 0 10px rgba(217, 180, 90, 0.35);
+  }
+  dd .peoples { margin-top: 2px; }
   @media (max-width: 1000px) {
     .layout { grid-template-columns: 1fr; }
     .scroll { position: static; overflow: visible; -webkit-mask-image: none; mask-image: none; }
