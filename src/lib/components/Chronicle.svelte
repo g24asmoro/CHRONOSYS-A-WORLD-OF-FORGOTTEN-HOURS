@@ -38,31 +38,38 @@
     return m;
   });
 
-  const sorted = $derived([...sessions].sort((a, b) => b.n - a.n));
+  // Campaigns are numbered in the order they were completed (by date, then row).
+  const iso = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? d : '');
+  const ordered = $derived(
+    [...sessions]
+      .sort((a, b) => (iso(a.date) || '9999').localeCompare(iso(b.date) || '9999') || a.n - b.n)
+      .map((s, i) => ({ ...s, k: i + 1 }))
+  );
+  const sorted = $derived([...ordered].reverse());
 
   let realm = $state('all');
   let query = $state('');
   const q = $derived(query.trim().toLowerCase());
 
-  const realmsUsed = $derived(i18n.w.regions.filter((r) => sessions.some((s) => realmOf[s.location]?.id === r.id)));
+  const realmsUsed = $derived(i18n.w.regions.filter((r) => sessions.some((s) => s.location && realmOf[s.location]?.id === r.id)));
 
   const list = $derived(
     sorted.filter((s) => {
       if (realm !== 'all' && realmOf[s.location]?.id !== realm) return false;
       if (!q) return true;
-      const hay = [s.title, s.location, ...s.party.flatMap((p) => [p.name, p.species, p.class, p.player ?? '']), ...s.summary, ...s.canon]
+      const hay = [s.title, s.location ?? '', ...s.party.flatMap((p) => [p.name, p.species, p.class, p.player ?? '']), ...s.summary, ...s.canon]
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
     })
   );
 
-  const ledger = $derived([...sessions].sort((a, b) => a.n - b.n).flatMap((s) => s.canon.map((c) => ({ n: s.n, text: c, example: s.example }))));
+  const ledger = $derived(ordered.flatMap((s) => s.canon.map((c) => ({ n: s.k, text: c, example: s.example }))));
 
   const stats = $derived([
-    [sessions.length, i18n.t.chronStatSessions],
-    [new Set(sessions.flatMap((s) => s.party.map((p) => p.name))).size, i18n.t.chronStatHeroes],
-    [new Set(sessions.map((s) => s.location)).size, i18n.t.chronStatPlaces]
+    [sessions.length, i18n.t.chronStatCampaigns],
+    [sessions.reduce((t, s) => t + (s.sessions || 0), 0), i18n.t.chronStatPlayed],
+    [new Set(sessions.flatMap((s) => s.party.map((p) => p.player || p.name))).size, i18n.t.chronStatPlayers]
   ]);
 
   const fmtDate = (d) => {
@@ -113,38 +120,43 @@
 
       <div class="layout">
         <ol class="timeline">
-          {#each list as s (s.n)}
-            {@const r = realmOf[s.location]}
+          {#each list as s (s.k)}
+            {@const r = s.location ? realmOf[s.location] : null}
             <li>
-              <div class="marker"><span>{s.n}</span></div>
+              <div class="marker"><span>{s.k}</span></div>
               <article class="session frame" style="--c:{r?.color ?? 'var(--gold)'}">
                 <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
                 <header>
                   <div class="meta">
-                    <span class="num">{i18n.t.chronSession(s.n)}</span>
-                    <span class="dot">◆</span>
-                    <time datetime={s.date}>{fmtDate(s.date)}</time>
+                    <span class="num">{i18n.t.chronCampaign(s.k)}</span>
+                    {#if s.sessions}<span class="dot">◆</span><span>{i18n.t.chronSessions(s.sessions)}</span>{/if}
+                    {#if s.date}<span class="dot">◆</span><time datetime={iso(s.date) || undefined}>{i18n.t.chronCompleted(fmtDate(s.date))}</time>{/if}
                     {#if s.example}<span class="example">{i18n.t.chronExample}</span>{/if}
                   </div>
                   <h2>{s.title}</h2>
-                  <a class="loc" href="./index.html#elarion" title={i18n.t.chronOnMap}>
-                    <Icon name="pin" size={16} />
-                    <span>{s.location}</span>
-                    {#if r}<em>{r.short}</em>{/if}
-                  </a>
+                  {#if s.location}
+                    <a class="loc" href="./index.html#elarion" title={i18n.t.chronOnMap}>
+                      <Icon name="pin" size={16} />
+                      <span>{s.location}</span>
+                      {#if r}<em>{r.short}</em>{/if}
+                    </a>
+                  {/if}
                 </header>
 
-                <div class="party">
-                  <h3>{i18n.t.chronParty}</h3>
-                  <ul>
-                    {#each s.party as p}
-                      <li title={p.player ? i18n.t.chronPlayer(p.player) : undefined}>
-                        <strong>{p.name}</strong>
-                        <span><a href="./species.html">{p.species}</a> {p.class}</span>
-                      </li>
-                    {/each}
-                  </ul>
-                </div>
+                {#if s.party.length}
+                  <div class="party">
+                    <h3>{i18n.t.chronParty}</h3>
+                    <ul>
+                      {#each s.party as p}
+                        <li>
+                          <strong>{p.name}</strong>
+                          {#if p.species || p.class}<span>{#if p.species}<a href="./species.html">{p.species}</a>{/if} {p.class}</span>{/if}
+                          {#if p.player}<span class="player">{i18n.t.chronPlayer(p.player)}</span>{/if}
+                        </li>
+                      {/each}
+                    </ul>
+                  </div>
+                {/if}
 
                 <div class="summary">
                   {#each s.summary as para}<p>{para}</p>{/each}
@@ -253,6 +265,7 @@
   .party strong { color: #f4e6c4; font-size: 1.08rem; }
   .party span { color: var(--muted); font-size: 0.98rem; }
   .party a { color: var(--gold-2); text-decoration: none; }
+  .party .player { font-style: italic; font-size: 0.92rem; color: #9c8f75; }
   .party a:hover { text-decoration: underline; }
 
   .summary { margin-top: 18px; }

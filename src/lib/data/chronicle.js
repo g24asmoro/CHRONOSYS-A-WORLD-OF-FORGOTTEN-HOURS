@@ -1,51 +1,38 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  THE CHRONICLE: game sessions played in Chronosys, recorded as canon.
+//  THE CHRONICLE: completed campaigns played in Chronosys, recorded as canon.
 //
-//  OPTION A: GOOGLE SHEET (no code; the site updates within a few minutes)
-//    1. Import docs/chronicle-template.csv into a Google Sheet (File → Import),
-//       one row per session. Columns: Session, Title, Date, Location, Party,
-//       Summary, Canon. Inside a cell, Alt+Enter = new line:
-//         Party   → one character per line: Name, Species, Class, Player
-//         Summary → leave an empty line between paragraphs
-//         Canon   → one change per line
-//    2. File → Share → Publish to web → choose the sheet → "Comma-separated
-//       values (.csv)" → Publish, then paste the link below.
-//    The sheet stays in your own Google account; the site only reads the link.
-//    Everyone can read a published sheet, so keep DM secrets elsewhere.
+//  MAIN WAY: GOOGLE SHEET (no code; the site updates within a few minutes)
+//    One row per campaign. Header names (EN or ID, any order):
+//      Campaign / Kampanye   campaign name
+//      Sessions / Sesi       how many sessions it took (a number)
+//      Players / Pemain      one per line (Alt+Enter in a cell):
+//                              Character, Species, Class, Player
+//                            or just a name per line
+//      Summary / Ringkasan   leave an empty line between paragraphs
+//      Canon                 one world change per line
+//      Completed / Selesai   date finished, best as YYYY-MM-DD
+//      Location / Lokasi     optional: a place on the Elarion map
+//    Template: docs/chronicle-template.csv (File → Import in Google Sheets).
+//    The sheet must stay shared as "Anyone with the link → Viewer".
+//    Anyone with the link can read it, so keep DM secrets in another file.
 //
-//  OPTION B: THIS FILE
-//    Copy the template below into `sessions`, fill it in,
-//  then run `npm run build` (or push to GitHub, which builds automatically).
-//  Order doesn't matter; the page sorts by session number, newest first.
-//
-//  {
-//    n: 2,                              // session number
-//    title: 'Session title',
-//    date: '2026-12-19',                // date played (YYYY-MM-DD)
-//    location: 'Greymoor',              // a place on the Elarion map (see list below)
-//    party: [
-//      { name: 'Character', species: 'Human', class: 'Fighter', player: 'Player name (optional)' }
-//    ],
-//    summary: [
-//      'First paragraph of what happened.',
-//      'Second paragraph…'
-//    ],
-//    canon: [
-//      'Something that is now permanently true in the world.'
-//    ]
-//  },
+//  BACKUP WAY: add objects to `sessions` below (needs a build + push):
+//    { title: 'Campaign name', sessions: 8, date: '2026-12-12',
+//      location: 'Eldermere',
+//      party: [{ name: 'Aria', species: 'Half-Elf', class: 'Rogue', player: 'Dika' }],
+//      summary: ['Paragraph…'], canon: ['World change…'] }
 //
 //  Places on the map: Asterra, Eldermere, Greymoor, Stonebridge, Thornwick,
 //  Karak Varn, Emberfall, Deepvault, Copperhollow, Letharis, Evershade,
 //  Whispergrove, Mossharbor, Meridia, Port Azure, Blackharbor, Gullreach,
 //  Cape Lantern, Ashspire, Cinderwatch, The Hollow Lands, Drake's Rest,
-//  The Shardpeaks. Any other text also works; it just won't get a realm colour.
-//
-//  Species must match a name in the Species section (Human, Half-Elf, Tabaxi…).
+//  The Shardpeaks.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const SHEET_CSV_URL = '';
+// Google Sheet shared as "Anyone with the link → Viewer"; read live as CSV.
+export const SHEET_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/1XSOTEWPKuLEQBcsc4998ZbE9ikDen1vklOiPl5ZUhC4/gviz/tq?tqx=out:csv';
 
 export const sessions = [
-  // Add your first session here (copy the template above).
+  // Campaigns added here appear alongside the ones from the sheet.
 ];

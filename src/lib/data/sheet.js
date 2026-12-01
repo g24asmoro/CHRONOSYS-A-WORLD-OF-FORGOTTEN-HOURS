@@ -27,11 +27,12 @@ export function parseCSV(text) {
 
 // Header aliases (lower-case), English and Indonesian.
 const COLS = {
-  n: ['session', 'sesi', 'no', 'number', 'nomor', '#'],
-  title: ['title', 'judul'],
-  date: ['date', 'tanggal'],
+  n: ['no', '#', 'number', 'nomor'],
+  title: ['campaign', 'campaign name', 'kampanye', 'nama kampanye', 'title', 'judul'],
+  sessions: ['sessions', 'session', 'total sessions', 'session count', 'sesi', 'jumlah sesi'],
+  date: ['completed', 'completed on', 'end date', 'finished', 'date', 'selesai', 'tanggal selesai', 'tanggal'],
   location: ['location', 'lokasi', 'place', 'tempat'],
-  party: ['party', 'characters', 'karakter'],
+  party: ['players', 'pemain', 'party', 'characters', 'karakter'],
   summary: ['summary', 'ringkasan', 'story', 'cerita'],
   canon: ['canon', 'canon changes', 'perubahan canon']
 };
@@ -41,7 +42,8 @@ const lines = (s) => (s ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolea
 /** Turn sheet rows (first row = headers) into Chronicle session objects. */
 export function rowsToSessions(rows) {
   if (!rows.length) return [];
-  const head = rows[0].map((h) => h.trim().toLowerCase());
+  // Ignore stray symbols around header names (e.g. a leading ` from an import).
+  const head = rows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9# ]/g, '').trim());
   const idx = {};
   for (const [key, names] of Object.entries(COLS)) idx[key] = head.findIndex((h) => names.includes(h));
   const get = (r, key) => (idx[key] >= 0 ? (r[idx[key]] ?? '').trim() : '');
@@ -52,9 +54,11 @@ export function rowsToSessions(rows) {
       const title = get(r, 'title');
       if (!title) return null;
       const n = parseInt(get(r, 'n'), 10);
+      const sessions = parseInt(get(r, 'sessions'), 10);
       return {
         n: Number.isFinite(n) ? n : i + 1,
         title,
+        sessions: Number.isFinite(sessions) ? sessions : 0,
         date: get(r, 'date'),
         location: get(r, 'location'),
         party: lines(get(r, 'party')).map((l) => {

@@ -1,6 +1,6 @@
-`Session,Title,Date,Location,Party,Summary,Canon
-1,Your first session title,2026-12-12,Eldermere,"Aria Vell, Half-Elf, Rogue, Player name
-Borin Ashguard, Dwarf, Cleric","First paragraph of what happened.
+Campaign,Sessions,Players,Summary,Canon,Completed,Location
+The Clock That Stopped,8,"Aria Vell, Half-Elf, Rogue, Dika
+Borin Ashguard, Dwarf, Cleric, Sinta","First paragraph of what happened in the campaign.
 
 Second paragraph.","Something that is now permanently true.
-Another change to the world."
+Another change to the world.",2026-12-12,Eldermere
