@@ -23,18 +23,19 @@
   // Notable places, by index into each region's `places` list — each sits on
   // the town/landmark actually painted on the map.
   const pins = {
-    valdoria: [[140, 412], [280, 432], [370, 360]], // Eldermere, Greymoor, Stonebridge
-    ironhold: [[590, 124], [300, 82]], // Emberfall, Deepvault
-    sylvan: [[652, 262], [866, 330]], // Evershade (under the great tree), Whispergrove
-    meridia: [[810, 490], [490, 420]], // Port Azure (lighthouse harbour), Blackharbor
-    ashen: [[980, 270], [888, 236], [1025, 190]] // Cinderwatch, The Hollow Lands, Drake's Rest
+    valdoria: [[207, 350], [280, 432], [370, 360], [440, 225]], // Eldermere, Greymoor, Stonebridge, Thornwick
+    ironhold: [[590, 124], [300, 82], [339, 176]], // Emberfall, Deepvault, Copperhollow
+    sylvan: [[652, 262], [866, 330], [893, 400]], // Evershade (under the great tree), Whispergrove, Mossharbor
+    meridia: [[810, 490], [490, 420], [545, 594], [368, 493]], // Port Azure (lighthouse harbour), Blackharbor, Gullreach, Cape Lantern
+    ashen: [[980, 270], [888, 236], [1025, 190], [771, 183]] // Cinderwatch, The Hollow Lands, Drake's Rest, The Shardpeaks
   };
-  // Seats of power (the Ashen Frontier has none).
+  // Seats of power (for the Ashen Frontier: its largest stronghold, Ashspire).
   const capitals = {
     valdoria: [270, 236], // Asterra
     ironhold: [430, 62], // Karak Varn
     sylvan: [748, 358], // Letharis
-    meridia: [660, 465] // Meridia
+    meridia: [660, 465], // Meridia
+    ashen: [885, 152] // Ashspire
   };
 
   const emblems = { valdoria: 'sun', ironhold: 'anvil', sylvan: 'leaf', meridia: 'coin', ashen: 'rune' };
@@ -56,6 +57,19 @@
     const oy = Math.min(0, Math.max(TH - bh, TH / 2 - cy));
     return `background-size:${bw}px ${bh}px;background-position:${ox}px ${oy}px`;
   };
+
+  // Dev helper: Shift+click on the map (npm run dev only) shows and copies the
+  // coordinates of that spot, ready to paste into `pins` / `capitals` above.
+  let pick = $state(null);
+  function devPick(e) {
+    if (!import.meta.env.DEV || !e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const svg = e.currentTarget;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    pick = [Math.round(pt.x), Math.round(pt.y)];
+    navigator.clipboard?.writeText(`[${pick[0]}, ${pick[1]}]`).catch(() => {});
+  }
 
   function choose(id) {
     selected = id;
@@ -82,7 +96,7 @@
     <div class="layout">
       <div class="map frame" use:reveal>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <svg viewBox={VIEW} role="group" aria-label={i18n.t.mapLabel}>
+        <svg viewBox={VIEW} role="group" aria-label={i18n.t.mapLabel} onclickcapture={devPick}>
           <defs>
             <filter id="soften" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14" /></filter>
             <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4" /></filter>
@@ -129,7 +143,7 @@
                   <circle r="20" fill="#f4d98b" opacity=".3" class="pulse" />
                   <circle r="12" fill="#1c1420" stroke="#f4d98b" stroke-width="2" />
                   <path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" transform="translate(-8.4 -8.6) scale(.7)" fill="#f4d98b" />
-                  {#if capitalName && capitalName !== region.short}
+                  {#if capitalName}
                     <text y="-20" text-anchor="middle" class="pin-label cap-label">{capitalName}</text>
                   {/if}
                 </g>
@@ -146,6 +160,12 @@
               {/each}
             </g>
           {/key}
+          {#if pick}
+            <g transform="translate({pick[0]} {pick[1]})" pointer-events="none">
+              <circle r="7" fill="none" stroke="#ff4fd8" stroke-width="2.5" />
+              <text x="12" y="5" class="pin-label" style="fill:#ff4fd8">[{pick[0]}, {pick[1]}] copied</text>
+            </g>
+          {/if}
         </svg>
         <ul class="legend" aria-hidden="true">
           <li><span class="lg-cap"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#f4d98b" /></svg></span>{i18n.t.legendCapital}</li>
@@ -158,6 +178,7 @@
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
           <div class="banner" aria-hidden="true"><Icon name={emblems[selected]} size={40} stroke={1.4} /></div>
 
+          <div class="scroll">
           <span class="eyebrow">{i18n.t.realm}</span>
           <h3>{region.name}</h3>
           <div class="sep" aria-hidden="true"></div>
@@ -183,6 +204,7 @@
               </li>
             {/each}
           </ul>
+          </div>
         </aside>
       {/key}
     </div>
@@ -227,7 +249,7 @@
   }
   .tabs button.active .gem { background: #2a1a0c; box-shadow: none; }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 28px; align-items: stretch; }
 
   .map { padding: 6px; background: #0a0a12; }
   .map svg { display: block; width: 100%; height: auto; }
@@ -263,14 +285,25 @@
   }
 
   /* Realm panel */
+  /* Panel is exactly as tall as the map; its content scrolls inside. */
   .panel {
-    padding: 28px 26px 26px;
+    position: relative; min-height: 0;
+    padding: 0;
     background:
       radial-gradient(ellipse at 20% 0%, rgba(217, 180, 90, 0.08), transparent 55%),
       linear-gradient(180deg, #1c1622, #100c14);
     animation: in 0.45s ease;
-    position: sticky; top: 96px;
   }
+  .scroll {
+    position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 28px 22px 26px 26px;
+    scrollbar-width: thin; scrollbar-color: rgba(217, 180, 90, 0.55) transparent;
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+  }
+  .scroll::-webkit-scrollbar { width: 6px; }
+  .scroll::-webkit-scrollbar-thumb { background: rgba(217, 180, 90, 0.5); border-radius: 3px; }
+  .banner { z-index: 2; }
   @keyframes in { from { opacity: 0; transform: translateX(12px); } }
   .banner {
     position: absolute; top: -6px; right: 22px; width: 72px; height: 112px;
@@ -295,7 +328,7 @@
   dl div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; font-size: 1.15rem; }
   dt { color: var(--gold); font-family: var(--display); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px; }
   dd { margin: 0; color: var(--parchment); }
-  .panel > p { color: #ddd2bb; margin: 0; font-size: 1.15rem; }
+  .scroll > p { color: #ddd2bb; margin: 0; font-size: 1.15rem; }
   h4 { font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
@@ -322,7 +355,7 @@
 
   @media (max-width: 1000px) {
     .layout { grid-template-columns: 1fr; }
-    .panel { position: relative; top: 0; }
+    .scroll { position: static; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   }
   @media (max-width: 640px) {
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

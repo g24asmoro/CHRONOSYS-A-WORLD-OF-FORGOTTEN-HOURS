@@ -85,8 +85,8 @@ export const speciesId = {
   Dragonborn: {
     blurb: 'Bangsa yang membawa warisan naga dan tradisi kehormatan.',
     traits: {
-      'Draconic Ancestry': 'Kamu memiliki leluhur naga. Pilih satu jenis naga dari tabel Draconic Ancestry.',
-      'Breath Weapon': 'Kamu dapat memakai action-mu untuk menghembuskan energi yang merusak.',
+      'Draconic Ancestry': 'Kamu memiliki leluhur naga. Pilih satu jenis naga dari tabel Draconic Ancestry di bawah. Breath weapon dan damage resistance-mu ditentukan oleh jenis naga tersebut.',
+      'Breath Weapon': 'Kamu dapat memakai action-mu untuk menghembuskan energi yang merusak. Ukuran, bentuk, dan jenis damage-nya ditentukan oleh leluhur nagamu. Setiap makhluk di area harus melakukan saving throw (DC 8 + modifier Constitution + proficiency bonus-mu); gagal menerima 2d6 damage, berhasil menerima setengahnya. Damage naik menjadi 3d6 di level 6, 4d6 di level 11, dan 5d6 di level 16. Setelah dipakai, kamu harus menyelesaikan short atau long rest sebelum memakainya lagi.',
       'Damage Resistance': 'Kamu memiliki resistance terhadap jenis damage yang terkait dengan leluhur nagamu.'
     }
   },
@@ -96,6 +96,15 @@ export const speciesId = {
       Darkvision: 'Berkat warisan infernal-mu, penglihatanmu unggul dalam kondisi gelap dan remang.',
       'Hellish Resistance': 'Kamu memiliki resistance terhadap damage api.',
       'Infernal Legacy': 'Kamu mengetahui cantrip thaumaturgy. Saat mencapai level 3, kamu dapat merapal hellish rebuke sebagai spell level 2 dengan trait ini; kemampuan itu pulih setelah long rest.'
+    }
+  },
+  'Half-Elf': {
+    blurb: 'Pengembara di antara dua dunia, dianugerahi ambisi manusia dan keanggunan elf.',
+    traits: {
+      Darkvision: 'Berkat darah elf-mu, penglihatanmu unggul dalam kondisi gelap dan remang.',
+      'Fey Ancestry': 'Kamu mendapat advantage pada saving throw melawan efek charmed, dan sihir tidak dapat membuatmu tertidur.',
+      'Skill Versatility': 'Kamu mendapat proficiency pada dua skill pilihanmu.',
+      Languages: 'Kamu dapat berbicara, membaca, dan menulis Common, Elvish, dan satu bahasa tambahan pilihanmu.'
     }
   },
   'Half-Orc': {
@@ -251,6 +260,7 @@ const sizeId = { Small: 'Kecil', Medium: 'Sedang' };
 const fixStat = (s) =>
   s
     .replace('All +1', 'Semua +1')
+    .replace('two others +1', 'dua lainnya +1')
     .replace('By subrace', 'Sesuai subras')
     .replace('by element', 'sesuai elemen')
     .replace(/(\d+) of choice/, '$1 pilihan')

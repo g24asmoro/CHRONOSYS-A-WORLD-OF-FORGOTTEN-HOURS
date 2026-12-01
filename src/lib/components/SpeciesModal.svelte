@@ -2,11 +2,15 @@
   import Icon from './Icon.svelte';
   import { sourceNames } from '../data/raceLore.js';
   import { i18n } from '../i18n.svelte.js';
+  import { ancestry, ancestryId } from '../data/ancestry.js';
 
   let { races, index = $bindable(-1) } = $props();
 
   let dialog;
   let sub = $state(0);
+  let drake = $state(7); // Red by default
+  const tr = (map, v) => (i18n.lang === 'id' ? ancestryId[map][v] ?? v : v);
+  const dragon = $derived(ancestry[drake]);
   const race = $derived(index >= 0 ? races[index] : null);
 
   $effect(() => {
@@ -37,7 +41,7 @@
       <button class="x" onclick={close} aria-label={i18n.t.close}><Icon name="close" /></button>
 
       <div class="left">
-        {#key race.name}<div class="pic"><img src={race.imgLg} alt={race.name} width="960" height="1280" decoding="async" style="background: center / cover url({race.img})" /></div>{/key}
+        {#key race.name}<div class="pic"><img onerror={(e) => e.currentTarget.parentElement.classList.add('noart')} src={race.imgLg} alt={race.name} width="960" height="1280" decoding="async" style="background: center / cover url({race.img})" /></div>{/key}
         <table>
           <tbody>
             <tr><th>{i18n.t.abilityScores}</th><td>{race.ability}</td></tr>
@@ -63,6 +67,34 @@
           </ul>
         {:else}
           <p class="muted">{race.subraces.length ? i18n.t.noBaseTraitsSub : i18n.t.noBaseTraits}</p>
+        {/if}
+
+        {#if race.name === 'Dragonborn'}
+          <h3>{i18n.t.ancestryTitle}</h3>
+          <p class="hint">{i18n.t.ancestryHint}</p>
+          <div class="drakes" role="radiogroup" aria-label={i18n.t.ancestryTitle}>
+            {#each ancestry as [name, color], i}
+              <button
+                role="radio" aria-checked={drake === i} class:active={drake === i}
+                style="--dc:{color}" title={i18n.t.ancestryDragon(tr('dragons', name))}
+                onclick={() => (drake = i)}
+              ><span class="scale"></span>{tr('dragons', name)}</button>
+            {/each}
+          </div>
+          {#key drake}
+            <div class="drake-card" style="--dc:{dragon[1]}">
+              <span class="scale big"></span>
+              <div class="dc-body">
+                <strong>{i18n.t.ancestryDragon(tr('dragons', dragon[0]))}</strong>
+                <dl>
+                  <div><dt>{i18n.t.ancestryDamage}</dt><dd>{tr('damage', dragon[2])}</dd></div>
+                  <div><dt>{i18n.t.ancestryBreath}</dt><dd>{dragon[3] === 'line' ? i18n.t.ancestryLine : i18n.t.ancestryCone}</dd></div>
+                  <div><dt>{i18n.t.ancestrySave}</dt><dd>{dragon[4]}</dd></div>
+                  <div><dt>{i18n.t.ancestryResist}</dt><dd>{tr('damage', dragon[2])}</dd></div>
+                </dl>
+              </div>
+            </div>
+          {/key}
         {/if}
 
         {#if race.subraces.length}
@@ -106,6 +138,9 @@
   .x { position: absolute; top: 14px; right: 14px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; color: var(--gold); z-index: 2; }
   .x:hover { border-color: var(--gold); }
   .pic { animation: fade 0.4s ease; overflow: hidden; border-radius: 12px; border: 1px solid rgba(217, 180, 90, 0.6); box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.5); aspect-ratio: 3 / 4; background: #1a1424; }
+  .pic:global(.noart) { position: relative; background: radial-gradient(circle at 50% 42%, #3a2a48, #120c18 75%); }
+  .pic:global(.noart) img { visibility: hidden; }
+  .pic:global(.noart)::before { content: ''; position: absolute; inset: 22%; background: url('/logo-lg.webp') center / contain no-repeat; opacity: 0.55; }
   .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @keyframes fade { from { opacity: 0; } }
   table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 1.05rem; }
@@ -129,11 +164,42 @@
   .subbox { padding: 16px 18px; border-radius: 12px; background: rgba(127, 211, 230, 0.05); border: 1px solid rgba(127, 211, 230, 0.25); }
   .asi { margin: 0 0 10px; }
   .asi span { font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--arcane); margin-right: 8px; }
+  .hint { margin: -4px 0 12px; color: var(--muted); font-style: italic; font-size: 1.05rem; }
+  .drakes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  .drakes button {
+    display: flex; align-items: center; gap: 7px; cursor: pointer; padding: 7px 9px; border-radius: 8px;
+    border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25);
+    font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.04em; color: #d9cdb2;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .drakes button:hover { border-color: var(--dc); color: var(--parchment); }
+  .drakes button.active { border-color: var(--dc); background: color-mix(in srgb, var(--dc) 18%, transparent); color: var(--parchment); box-shadow: 0 0 12px color-mix(in srgb, var(--dc) 40%, transparent); }
+  .scale {
+    flex: none; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 2px 50% 2px 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9, var(--dc) 45%, color-mix(in srgb, var(--dc) 55%, #000));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  }
+  .scale.big { width: 46px; height: 46px; margin: 6px; box-shadow: 0 0 0 2px rgba(217, 180, 90, 0.5), 0 0 18px color-mix(in srgb, var(--dc) 55%, transparent); }
+  .drake-card {
+    display: flex; align-items: center; gap: 18px; padding: 14px 18px; border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--dc) 55%, var(--line));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--dc) 14%, transparent), rgba(0, 0, 0, 0.2));
+    animation: fade 0.35s ease;
+  }
+  .dc-body { flex: 1; min-width: 0; }
+  .dc-body strong { display: block; font-family: var(--display); color: var(--parchment); font-size: 1.05rem; margin-bottom: 6px; }
+  .dc-body dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 0; }
+  .dc-body dl div { display: flex; flex-direction: column; }
+  .dc-body dt { font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .dc-body dd { margin: 0; color: #e9dfc8; }
   .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
   .nav .btn { font-size: 0.72rem; padding: 10px 16px; }
 
   @media (max-width: 760px) {
     .sheet { grid-template-columns: 1fr; padding: 22px 18px; gap: 8px; }
     .pic { max-width: 220px; margin: 0 auto; }
+    .drakes { grid-template-columns: repeat(2, 1fr); }
+    .drake-card { gap: 10px; padding: 12px; }
+    .scale.big { width: 34px; height: 34px; }
   }
 </style>

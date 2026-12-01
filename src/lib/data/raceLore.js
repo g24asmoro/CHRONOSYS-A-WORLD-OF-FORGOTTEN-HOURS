@@ -43,6 +43,10 @@ export const raceLore = {
     blurb: 'Diverse communities with varied cultures, strength, and histories.',
     look: { skin: '#8aa171', hair: '#1d1d1d', hairStyle: 'topknot', eyes: '#b5562e', ears: 'pointed', tusks: 'small', cloak: '#5a3a24', bg: '#23301c', headW: 1.1, brow: true }
   },
+  'Half-Elf': {
+    group: 'common',
+    blurb: 'Walkers between two worlds, gifted with human ambition and elven grace.'
+  },
   Aasimar: {
     group: 'other',
     blurb: 'Mortals touched by celestial light—carrying a quiet radiance and a sense of purpose.',

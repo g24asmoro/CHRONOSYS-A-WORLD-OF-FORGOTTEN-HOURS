@@ -56,7 +56,7 @@
       <div class="grid">
         {#each list as r (r.name)}
           <button class="race" onclick={() => (openIndex = all.indexOf(r))} aria-label={i18n.t.viewDetails(r.name)}>
-            <div class="art"><img src={r.img} alt="" width="540" height="720" loading="lazy" decoding="async" /></div>
+            <div class="art"><img src={r.img} alt="" width="540" height="720" loading="lazy" decoding="async" onerror={(e) => e.currentTarget.parentElement.classList.add('noart')} /></div>
             <div class="info">
               <div class="top">
                 <h3>{r.name}</h3>
@@ -118,6 +118,12 @@
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, transparent 65%, rgba(12, 9, 18, 0.55));
     box-shadow: inset 0 0 0 1px rgba(255, 236, 190, 0.12);
+  }
+  .art:global(.noart) { background: radial-gradient(circle at 50% 42%, #3a2a48, #120c18 75%); }
+  .art:global(.noart) img { display: none; }
+  .art:global(.noart)::before {
+    content: ''; position: absolute; inset: 22%; background: url('/logo-lg.webp') center / contain no-repeat;
+    opacity: 0.55; filter: grayscale(0.3) drop-shadow(0 0 18px rgba(217, 180, 90, 0.35));
   }
   .art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
   .race:hover .art img { transform: scale(1.05); }

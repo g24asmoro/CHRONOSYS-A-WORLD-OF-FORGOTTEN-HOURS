@@ -264,11 +264,11 @@
   "traits": [
    {
     "name": "Draconic Ancestry",
-    "text": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table."
+    "text": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table below. Your breath weapon and damage resistance are determined by the dragon type."
    },
    {
     "name": "Breath Weapon",
-    "text": "You can use your action to exhale destructive energy."
+    "text": "You can use your action to exhale destructive energy. Its size, shape, and damage type are set by your draconic ancestry. Each creature in the area must make a saving throw (DC 8 + your Constitution modifier + your proficiency bonus), taking 2d6 damage on a failed save, or half as much on a success. The damage rises to 3d6 at 6th level, 4d6 at 11th, and 5d6 at 16th. You can't use it again until you finish a short or long rest."
    },
    {
     "name": "Damage Resistance",
@@ -323,6 +323,33 @@
    {
     "name": "Savage Attacks",
     "text": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+   }
+  ],
+  "subraces": []
+ },
+ {
+  "name": "Half-Elf",
+  "source": "PHB",
+  "ability": "CHA +2, two others +1",
+  "size": "Medium",
+  "speed": "30 ft.",
+  "darkvision": 60,
+  "traits": [
+   {
+    "name": "Darkvision",
+    "text": "Thanks to your elf blood, you have superior vision in dark and dim conditions."
+   },
+   {
+    "name": "Fey Ancestry",
+    "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+   },
+   {
+    "name": "Skill Versatility",
+    "text": "You gain proficiency in two skills of your choice."
+   },
+   {
+    "name": "Languages",
+    "text": "You can speak, read, and write Common, Elvish, and one extra language of your choice."
    }
   ],
   "subraces": []

@@ -57,7 +57,8 @@ export const regions = [
     places: [
       ['Eldermere', 'The starting town of many tales—home to some 8,000 people.'],
       ['Greymoor', 'A small town amid farmland and misty fields, known for its market and travel routes.'],
-      ['Stonebridge', 'A strategic town at the crossing of a river and major road, vital to trade and troop movement.']
+      ['Stonebridge', 'A strategic town at the crossing of a river and major road, vital to trade and troop movement.'],
+      ['Thornwick', 'A woodcutters’ village on the forest edge northeast of Asterra, known for its charcoal, hunters, and old boundary stones.']
     ]
   },
   {
@@ -72,7 +73,8 @@ export const regions = [
     text: 'A dominion of mountain fortresses and dwarf communities, renowned for metallurgy, mines, underground routes, and clan traditions.',
     places: [
       ['Emberfall', 'An industrial district and smelting center working with ore and subterranean energy sources.'],
-      ['Deepvault', 'An extensive mining and storage complex, with some sections believed to predate the Dominion.']
+      ['Deepvault', 'An extensive mining and storage complex, with some sections believed to predate the Dominion.'],
+      ['Copperhollow', 'A foothill mining village on the road down to Valdoria, where dwarven ore is traded for human grain.']
     ]
   },
   {
@@ -87,7 +89,8 @@ export const regions = [
     text: 'A confederation of forest communities that safeguards nature and tradition. They do not always reject outsiders, but place great value on agreements, respect for territory, and caution.',
     places: [
       ['Evershade', 'A settlement beneath an ancient canopy, where wardens and healers gather.'],
-      ['Whispergrove', 'A sacred woodland holding stories, rituals, and mysterious natural phenomena.']
+      ['Whispergrove', 'A sacred woodland holding stories, rituals, and mysterious natural phenomena.'],
+      ['Mossharbor', 'The Concord’s only harbor, where timber, herbs, and rare woods leave the forest under the wardens’ watch.']
     ]
   },
   {
@@ -102,20 +105,26 @@ export const regions = [
     text: 'A collection of independent cities sustained by trade, diplomacy, contracts, and naval power. Political influence often depends on wealth, networks, and information.',
     places: [
       ['Port Azure', 'A bustling harbor receiving merchant vessels from across the world.'],
-      ['Blackharbor', 'A port whose reputation is shadowed by smuggling, secret dealings, and rival factions.']
+      ['Blackharbor', 'A port whose reputation is shadowed by smuggling, secret dealings, and rival factions.'],
+      ['Gullreach', 'A quiet fishing village on the southern cliffs, where the Free Cities buy their salt, fish, and gossip.'],
+      ['Cape Lantern', 'A lone watchtower on the western cape whose beacon guides ships into Meridia’s waters—and warns the Council of who is coming.']
     ]
   },
   {
     id: 'ashen',
     name: 'The Ashen Frontier',
     short: 'Ashen Frontier',
-    meta: [['Government', 'No centralized authority']],
+    meta: [
+      ['Stronghold', 'Ashspire'],
+      ['Government', 'No centralized authority']
+    ],
     color: '#8a7f86',
     text: 'A vast region of war scars, ruins, barren lands, and settlements struggling to survive. Maps are often unreliable; roads may shift, and rumors of vanished places persist.',
     places: [
       ['Cinderwatch', 'A watchpost and settlement offering a relative haven to travelers.'],
       ['The Hollow Lands', 'A region of ruins and strange phenomena, avoided by many.'],
-      ["Drake's Rest", 'A frontier settlement built near dangerous routes and rocky territory.']
+      ["Drake's Rest", 'A frontier settlement built near dangerous routes and rocky territory.'],
+      ['The Shardpeaks', 'A jagged range of black stone where the land still cracks and shifts; old Architect ruins lie half-buried in its passes.']
     ]
   }
 ];

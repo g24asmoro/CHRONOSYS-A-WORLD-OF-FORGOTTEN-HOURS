@@ -53,7 +53,8 @@ const regionText = {
     places: [
       ['Eldermere', 'Kota awal bagi banyak kisah—rumah bagi sekitar 8.000 jiwa.'],
       ['Greymoor', 'Kota kecil di tengah lahan pertanian dan padang berkabut, terkenal dengan pasar dan jalur perjalanannya.'],
-      ['Stonebridge', 'Kota strategis di persimpangan sungai dan jalan utama, penting bagi perdagangan dan pergerakan pasukan.']
+      ['Stonebridge', 'Kota strategis di persimpangan sungai dan jalan utama, penting bagi perdagangan dan pergerakan pasukan.'],
+      ['Thornwick', 'Desa penebang kayu di tepi hutan timur laut Asterra, terkenal dengan arang, para pemburu, dan batu-batu batas kuno.']
     ]
   },
   ironhold: {
@@ -62,7 +63,8 @@ const regionText = {
     text: 'Dominion benteng-benteng pegunungan dan komunitas dwarf, termasyhur karena metalurgi, tambang, jalur bawah tanah, dan tradisi klan.',
     places: [
       ['Emberfall', 'Distrik industri dan pusat peleburan yang mengolah bijih serta sumber energi bawah tanah.'],
-      ['Deepvault', 'Kompleks pertambangan dan penyimpanan yang luas; beberapa bagiannya diyakini lebih tua daripada Dominion itu sendiri.']
+      ['Deepvault', 'Kompleks pertambangan dan penyimpanan yang luas; beberapa bagiannya diyakini lebih tua daripada Dominion itu sendiri.'],
+      ['Copperhollow', 'Desa tambang di kaki bukit pada jalan menuju Valdoria, tempat bijih dwarf ditukar dengan gandum manusia.']
     ]
   },
   sylvan: {
@@ -71,7 +73,8 @@ const regionText = {
     text: 'Konfederasi komunitas hutan yang menjaga alam dan tradisi. Mereka tidak selalu menolak orang luar, tetapi sangat menghargai perjanjian, penghormatan atas wilayah, dan kehati-hatian.',
     places: [
       ['Evershade', 'Permukiman di bawah kanopi purba, tempat para penjaga dan penyembuh berkumpul.'],
-      ['Whispergrove', 'Hutan suci yang menyimpan kisah, ritual, dan fenomena alam yang misterius.']
+      ['Whispergrove', 'Hutan suci yang menyimpan kisah, ritual, dan fenomena alam yang misterius.'],
+      ['Mossharbor', 'Satu-satunya pelabuhan Concord, tempat kayu, tanaman obat, dan kayu langka keluar dari hutan di bawah pengawasan para penjaga.']
     ]
   },
   meridia: {
@@ -80,17 +83,23 @@ const regionText = {
     text: 'Kumpulan kota merdeka yang ditopang oleh perdagangan, diplomasi, kontrak, dan kekuatan laut. Pengaruh politik sering kali bergantung pada kekayaan, jaringan, dan informasi.',
     places: [
       ['Port Azure', 'Pelabuhan ramai yang menerima kapal dagang dari seluruh penjuru dunia.'],
-      ['Blackharbor', 'Pelabuhan yang reputasinya dibayangi penyelundupan, transaksi rahasia, dan faksi-faksi yang bersaing.']
+      ['Blackharbor', 'Pelabuhan yang reputasinya dibayangi penyelundupan, transaksi rahasia, dan faksi-faksi yang bersaing.'],
+      ['Gullreach', 'Desa nelayan yang tenang di tebing selatan, tempat Kota-Kota Bebas membeli garam, ikan, dan kabar burung.'],
+      ['Cape Lantern', 'Menara pengawas di tanjung barat yang suarnya menuntun kapal ke perairan Meridia—dan memberi tahu Dewan siapa yang datang.']
     ]
   },
   ashen: {
     name: 'Ashen Frontier',
-    meta: [['Pemerintahan', 'Tanpa otoritas terpusat']],
+    meta: [
+      ['Benteng', 'Ashspire'],
+      ['Pemerintahan', 'Tanpa otoritas terpusat']
+    ],
     text: 'Wilayah luas penuh bekas perang, reruntuhan, tanah tandus, dan permukiman yang berjuang untuk bertahan. Peta sering tidak dapat diandalkan; jalan bisa bergeser, dan desas-desus tentang tempat yang lenyap terus beredar.',
     places: [
       ['Cinderwatch', 'Pos jaga dan permukiman yang menjadi tempat berlindung yang relatif aman bagi para pengelana.'],
       ['The Hollow Lands', 'Wilayah reruntuhan dan fenomena ganjil yang dihindari banyak orang.'],
-      ["Drake's Rest", 'Permukiman perbatasan yang dibangun di dekat jalur berbahaya dan wilayah berbatu.']
+      ["Drake's Rest", 'Permukiman perbatasan yang dibangun di dekat jalur berbahaya dan wilayah berbatu.'],
+      ['The Shardpeaks', 'Pegunungan batu hitam yang bergerigi, tempat tanah masih retak dan bergeser; reruntuhan kuno para Architect setengah terkubur di celah-celahnya.']
     ]
   }
 };
