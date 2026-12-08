@@ -98,6 +98,8 @@ export const ui = {
       dice: 'Dice', custom: 'e.g. 2d6+3', adv: 'Advantage', dis: 'Disadvantage', normal: 'Normal', hidden: 'Secret roll',
       log: 'Roll Log', clear: 'Clear', nat20: 'Natural 20!', nat1: 'Natural 1', secret: 'secret',
       // map
+      ownMap: 'Use my own map', ownMapActive: 'Using your own map', replaceMap: 'Replace', useBuiltIn: 'Use built-in map', ownMapHint: 'Stored only in this browser and sent to players while you play. Align the grid in the Map tab — it is remembered.',
+      alignGrid: 'Align grid to image', alignHint: 'Match the game grid to the squares drawn on your map.', squaresAcross: 'Squares across', shiftX: 'Shift ←→', shiftY: 'Shift ↑↓', zoomImg: 'Image size', showGrid: 'Show game grid', resetAlign: 'Reset alignment',
       rollDamage: 'Roll damage', damagePending: 'damage not rolled yet',
       tools: { move: 'Move', measure: 'Measure', ping: 'Ping', fogHide: 'Hide area', fogReveal: 'Reveal area' },
       shapes: { ruler: 'Ruler', circle: 'Sphere', cone: 'Cone', cube: 'Cube', line: 'Line' },
@@ -286,6 +288,8 @@ export const ui = {
       hit: 'Serang', dmg: 'Damage', crit: 'Crit', recharge: { short: 'short rest', long: 'long rest' },
       dice: 'Dadu', custom: 'mis. 2d6+3', adv: 'Advantage', dis: 'Disadvantage', normal: 'Normal', hidden: 'Lemparan rahasia',
       log: 'Log Lemparan', clear: 'Bersihkan', nat20: 'Natural 20!', nat1: 'Natural 1', secret: 'rahasia',
+      ownMap: 'Pakai peta sendiri', ownMapActive: 'Memakai peta sendiri', replaceMap: 'Ganti', useBuiltIn: 'Pakai peta bawaan', ownMapHint: 'Hanya tersimpan di browser ini dan dikirim ke pemain saat main. Atur grid di tab Map — posisinya diingat.',
+      alignGrid: 'Sesuaikan grid dengan gambar', alignHint: 'Samakan grid game dengan kotak yang ada di petamu.', squaresAcross: 'Kotak mendatar', shiftX: 'Geser ←→', shiftY: 'Geser ↑↓', zoomImg: 'Ukuran gambar', showGrid: 'Tampilkan grid game', resetAlign: 'Reset posisi',
       rollDamage: 'Lempar damage', damagePending: 'damage belum dilempar',
       tools: { move: 'Gerak', measure: 'Ukur', ping: 'Ping', fogHide: 'Tutup area', fogReveal: 'Buka area' },
       shapes: { ruler: 'Penggaris', circle: 'Bulat', cone: 'Kerucut', cube: 'Kubus', line: 'Garis' },

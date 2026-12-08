@@ -11,6 +11,7 @@ import { pregenById } from './data/pregens.js';
 import { monsterById } from './data/monsters.js';
 import { EFFECTS, effectsFor, effectForSpell } from './data/effects.js';
 import { maps } from './modules/maps.js';
+import { idb } from './idb.js';
 
 const PREFIX = 'chronosys-v1-';
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -86,6 +87,12 @@ class Game {
     const saved = store.get('chronosys-room-' + code);
     this.doc = saved ?? freshDoc(code);
     this.bg = store.get('chronosys-bg-' + code);
+    idb.get('room-bg:' + code).then((data) => {
+      if (data && this.#code === code && this.role === 'dm') {
+        this.bg = data;
+        for (const c of this.#conns.values()) this.#send(c, { t: 'bg', data, id: this.doc.map.bgId });
+      }
+    });
     for (const p of Object.values(this.doc.players)) p.online = false;
     for (const ch of Object.values(this.doc.chars)) { ch.effects ??= []; ch.name ??= null; }
     this.doc.map.layout ??= null;
@@ -456,20 +463,30 @@ class Game {
         if (!dm) return;
         const L = maps[it.mapId];
         if (!L) return;
-        Object.assign(doc.map, { cols: L.cols, rows: L.rows, layout: L.id, fog: [], fogOn: false, bgId: null });
-        if (this.bg) { this.bg = null; store.set('chronosys-bg-' + this.#code, null); for (const c of this.#conns.values()) this.#send(c, { t: 'bg', data: null, id: null }); }
+        const cm = it.custom; // the DM's own map image for this scene (stored only in the DM's browser)
+        if (cm?.data) {
+          Object.assign(doc.map, {
+            cols: clamp(cm.cols, 8, 60), rows: clamp(cm.rows, 6, 40), layout: null, fog: [], fogOn: false,
+            bgAspect: cm.aspect ?? null, bgX: cm.bgX ?? 0, bgY: cm.bgY ?? 0, bgScale: cm.bgScale ?? 1, gridOn: cm.gridOn ?? true,
+            customKey: it.key ?? null, sceneMap: L.id
+          });
+          this.#setBg(cm.data);
+        } else {
+          Object.assign(doc.map, { cols: L.cols, rows: L.rows, layout: L.id, fog: [], fogOn: false, customKey: null, sceneMap: L.id });
+          if (this.bg) this.#setBg(null);
+        }
         if (it.clearMonsters !== false) {
           const gone = new Set(doc.tokens.filter((t) => t.kind === 'monster').map((t) => t.id));
           doc.tokens = doc.tokens.filter((t) => !gone.has(t.id));
           doc.initiative.list = doc.initiative.list.filter((e) => !gone.has(e.id));
         }
-        // Gather the heroes around the map's starting point.
-        const [sx, sy] = L.start;
+        // Gather the heroes around the map's starting point (scaled to a custom map's grid).
+        const sx = Math.round((L.start[0] / L.cols) * doc.map.cols), sy = Math.round((L.start[1] / L.rows) * doc.map.rows);
         const spots = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
         doc.tokens.filter((t) => t.kind === 'pc').forEach((t, i) => {
           const [dx, dy] = spots[i % spots.length];
-          t.x = clamp(sx + dx, 0, L.cols - 1);
-          t.y = clamp(sy + dy, 0, L.rows - 1);
+          t.x = clamp(sx + dx, 0, doc.map.cols - 1);
+          t.y = clamp(sy + dy, 0, doc.map.rows - 1);
         });
         break;
       }
@@ -516,15 +533,26 @@ class Game {
         if (it.cols) doc.map.cols = clamp(it.cols, 8, 60);
         if (it.rows) doc.map.rows = clamp(it.rows, 6, 40);
         if (it.preset) doc.map.preset = it.preset;
+        // Grid alignment for uploaded maps: when the width in squares changes, rows follow the image's shape.
+        if (it.cols && doc.map.bgAspect && !it.rows) doc.map.rows = clamp(Math.round(doc.map.cols / doc.map.bgAspect), 6, 40);
+        for (const k of ['bgX', 'bgY']) if (it[k] !== undefined) doc.map[k] = clamp(+it[k], -2, 2);
+        if (it.bgScale !== undefined) doc.map.bgScale = clamp(+it.bgScale, 0.7, 1.3);
+        if (it.gridOn !== undefined) doc.map.gridOn = !!it.gridOn;
         doc.map.fog = doc.map.fog.filter((i) => i < doc.map.cols * doc.map.rows);
+        if (it.preset) doc.map.customKey = null;
+        if (doc.map.customKey) {
+          const m = doc.map, key = m.customKey;
+          clearTimeout(this.#alignTimer);
+          this.#alignTimer = setTimeout(() => idb.patch(key, { cols: m.cols, rows: m.rows, bgX: m.bgX ?? 0, bgY: m.bgY ?? 0, bgScale: m.bgScale ?? 1, gridOn: m.gridOn !== false }), 400);
+        }
         break;
       }
       case 'bg': {
         if (!dm) return;
-        this.bg = it.data || null;
-        doc.map.bgId = it.data ? uid() : null;
-        store.set('chronosys-bg-' + this.#code, this.bg);
-        for (const c of this.#conns.values()) this.#send(c, { t: 'bg', data: this.bg, id: doc.map.bgId });
+        Object.assign(doc.map, { bgX: 0, bgY: 0, bgScale: 1, gridOn: true, bgAspect: it.data && +it.aspect > 0 ? +it.aspect : null, customKey: null });
+        if (it.data) doc.map.layout = null;
+        if (doc.map.bgAspect) doc.map.rows = clamp(Math.round(doc.map.cols / doc.map.bgAspect), 6, 40);
+        this.#setBg(it.data || null);
         break;
       }
       case 'init-roll': {
@@ -607,6 +635,17 @@ class Game {
       text: rolled.sort(byOrder).map((e) => `${e.name} ${e.value}`).join(' · '), natural: null, kind: 'info', hidden: false });
   }
 
+  #alignTimer = null;
+
+  /** Set (or clear) the map background image, remember it for this room and send it to everyone. */
+  #setBg(data) {
+    this.bg = data || null;
+    this.doc.map.bgId = data ? uid() : null;
+    store.del('chronosys-bg-' + this.#code);
+    if (data) idb.set('room-bg:' + this.#code, data); else idb.del('room-bg:' + this.#code);
+    for (const c of this.#conns.values()) this.#send(c, { t: 'bg', data: this.bg, id: this.doc.map.bgId });
+  }
+
   #spawn(m, x, y, hp) {
     const doc = this.doc;
     const n = doc.tokens.filter((t) => t.ref === m.id).length + 1;
@@ -682,6 +721,7 @@ class Game {
   forgetRoom(code) {
     store.del('chronosys-room-' + code);
     store.del('chronosys-bg-' + code);
+    idb.del('room-bg:' + code);
     if (store.get('chronosys-last-host') === code) store.del('chronosys-last-host');
   }
 }

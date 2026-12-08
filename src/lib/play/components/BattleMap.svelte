@@ -218,7 +218,7 @@
   >
     <div class="plane preset-{map.preset}" style="width:{W}px;height:{H}px;transform:translate({view.x}px,{view.y}px) scale({view.z})">
       {#if map.layout && maps[map.layout]}<MapArt layout={maps[map.layout]} cell={CELL} />{/if}
-      {#if game.bg}<img class="bg" src={game.bg} alt="" draggable="false" />{/if}
+      {#if game.bg}<div class="bgclip">      <img class="bg" src={game.bg} alt="" draggable="false" style="left:{(map.bgX ?? 0) * CELL}px;top:{(map.bgY ?? 0) * CELL}px;width:{W * (map.bgScale ?? 1)}px;height:{H * (map.bgScale ?? 1)}px" /></div>{/if}
 
       <svg class="grid" width={W} height={H}>
         <defs>
@@ -226,7 +226,7 @@
             <path d="M {CELL} 0 L 0 0 0 {CELL}" fill="none" stroke={map.layout ? "rgba(0,0,0,0.22)" : "rgba(0,0,0,0.35)"} stroke-width="1" />
           </pattern>
         </defs>
-        <rect width={W} height={H} fill="url(#cell)" />
+        {#if map.gridOn !== false}<rect width={W} height={H} fill="url(#cell)" />{/if}
       </svg>
 
       <!-- tokens -->
@@ -346,7 +346,8 @@
   .preset-parchment { background: radial-gradient(ellipse at 30% 20%, #efe0bd, #d9c08e 60%, #b89a62); }
   .preset-grass { background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.07), transparent 40%), radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.18), transparent 45%), linear-gradient(135deg, #4f7a3a, #3b5e2c); }
   .preset-dark { background: radial-gradient(ellipse at 50% 50%, #26222c, #121016); }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .bg { position: absolute; max-width: none; object-fit: fill; pointer-events: none; }
+  .bgclip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .grid, .fog, .overlay { position: absolute; inset: 0; pointer-events: none; }
 
   .token { position: absolute; padding: 4px; touch-action: none; transition: left 0.18s ease, top 0.18s ease; z-index: 2; }

@@ -5,6 +5,7 @@
   import { game } from '../game.svelte.js';
   import { modules, moduleById } from '../modules/voices.js';
   import { maps } from '../modules/maps.js';
+  import { idb } from '../idb.js';
 
   const t = $derived(i18n.t.play);
   const mod = $derived(moduleById[game.doc.module?.id] ?? null);
@@ -25,6 +26,55 @@
   const img = (name) => (name ? `./modules/${mod.id}/${name}.webp` : null);
 
   $effect(() => { if (scene) openSession = scene.session.id; });
+
+  // The DM's own map images per scene map — kept only in this browser (IndexedDB).
+  const keyFor = (mapId) => `custom-map:${mod.id}:${mapId}`;
+  let customs = $state({});
+  let busy = $state(false);
+  $effect(() => {
+    if (!mod) return;
+    const ids = [...new Set(mod.sessions.flatMap((s) => s.scenes.map((sc) => sc.map)).filter(Boolean))];
+    Promise.all(ids.map(async (id) => [id, !!(await idb.get(keyFor(id)))])).then((r) => (customs = Object.fromEntries(r)));
+  });
+  const isLoaded = (mapId) => game.doc.map.sceneMap === mapId && (game.doc.map.layout === mapId || game.doc.map.customKey === keyFor(mapId));
+
+  async function loadMap(mapId) {
+    const custom = await idb.get(keyFor(mapId));
+    game.act({ type: 'load-map', mapId, custom: custom ?? null, key: keyFor(mapId) });
+  }
+  async function uploadOwn(e, mapId) {
+    const input = e.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+    busy = true;
+    try {
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
+      const scale = Math.min(1, 2400 / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(img.src);
+      const aspect = img.width / img.height;
+      const cols = maps[mapId].cols;
+      await idb.set(keyFor(mapId), {
+        data: cv.toDataURL('image/webp', 0.85), aspect, cols, rows: Math.max(6, Math.min(40, Math.round(cols / aspect))),
+        bgX: 0, bgY: 0, bgScale: 1, gridOn: true, name: file.name
+      });
+      customs = { ...customs, [mapId]: true };
+      await loadMap(mapId);
+    } finally {
+      busy = false;
+      input.value = '';
+    }
+  }
+  async function removeOwn(mapId) {
+    await idb.del(keyFor(mapId));
+    customs = { ...customs, [mapId]: false };
+    if (isLoaded(mapId) || game.doc.map.customKey === keyFor(mapId)) game.act({ type: 'load-map', mapId });
+  }
 
   const pick = (id) => game.act({ type: 'module-scene', id: mod?.id ?? id, scene: null });
   const go = (sc) => game.act({ type: 'module-scene', id: mod.id, scene: sc.id });
@@ -66,14 +116,27 @@
 
           <div class="actions">
             {#if scene.map}
-              <button class="act" class:on={game.doc.map.layout === scene.map} onclick={() => game.act({ type: 'load-map', mapId: scene.map })}>
-                <Icon name="compass" size={14} /> {game.doc.map.layout === scene.map ? t.mapLoaded : t.loadMap(maps[scene.map].name.split('—')[0].trim())}
+              <button class="act" class:on={isLoaded(scene.map)} onclick={() => loadMap(scene.map)}>
+                <Icon name="compass" size={14} /> {isLoaded(scene.map) ? t.mapLoaded : t.loadMap(maps[scene.map].name.split('—')[0].trim())}
               </button>
             {/if}
             {#each scene.encounter?.options ?? [] as opt}
               <button class="act red" onclick={() => game.act({ type: 'spawn-group', monsters: opt.monsters })}><Icon name="swords" size={14} /> {opt.label}</button>
             {/each}
           </div>
+
+          {#if scene.map}
+            <div class="own" class:has={customs[scene.map]}>
+              {#if customs[scene.map]}
+                <span class="ownbadge"><Icon name="pin" size={13} /> {t.ownMapActive}</span>
+                <label class="act small">{t.replaceMap}<input type="file" accept="image/*" hidden disabled={busy} onchange={(e) => uploadOwn(e, scene.map)} /></label>
+                <button class="act small" onclick={() => removeOwn(scene.map)}>{t.useBuiltIn}</button>
+              {:else}
+                <label class="act small"><Icon name="up" size={13} /> {busy ? '…' : t.ownMap}<input type="file" accept="image/*" hidden disabled={busy} onchange={(e) => uploadOwn(e, scene.map)} /></label>
+              {/if}
+              <p class="ownhint">{t.ownMapHint}</p>
+            </div>
+          {/if}
 
           {#if scene.read}
             <div class="read">
@@ -207,6 +270,11 @@
   .time { margin: -6px 0 0; font-size: 0.85rem; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 5px; }
   .act { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 7px; cursor: pointer; color: var(--gold-2); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.03em; text-align: left; }
+  .own { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 6px 8px; border-radius: 8px; border: 1px dashed rgba(127, 211, 230, 0.35); }
+  .own.has { border-style: solid; background: rgba(127, 211, 230, 0.06); }
+  .ownbadge { display: inline-flex; align-items: center; gap: 4px; font-family: var(--display); font-size: 0.62rem; color: #9fe6f5; letter-spacing: 0.04em; }
+  .act.small { padding: 4px 8px; font-size: 0.58rem; cursor: pointer; }
+  .ownhint { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--muted); font-style: italic; }
   .act.on { color: #a6e5ad; border-color: rgba(95, 191, 106, 0.6); }
   .act.red { color: #f3a594; border-color: rgba(217, 80, 60, 0.55); background: rgba(217, 80, 60, 0.1); }
   .act.gold { color: #2a1a0c; background: linear-gradient(180deg, #f6dc92, #c99a45); border-color: #f4d98b; justify-self: start; }

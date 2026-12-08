@@ -43,12 +43,12 @@
     const img = new Image();
     img.src = URL.createObjectURL(file);
     await img.decode();
-    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const scale = Math.min(1, 2400 / Math.max(img.width, img.height));
     const cv = document.createElement('canvas');
     cv.width = Math.round(img.width * scale);
     cv.height = Math.round(img.height * scale);
     cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-    game.act({ type: 'bg', data: cv.toDataURL('image/webp', 0.8) });
+    game.act({ type: 'bg', data: cv.toDataURL('image/webp', 0.82), aspect: img.width / img.height });
     URL.revokeObjectURL(img.src);
     input.value = '';
   }
@@ -133,7 +133,26 @@
         {/each}
       </div>
       <label class="b upload"><Icon name="up" size={14} /> {t.upload}<input type="file" accept="image/*" onchange={upload} hidden /></label>
-      {#if game.bg}<button class="b" onclick={() => game.act({ type: 'bg', data: null })}>{t.removeBg}</button>{/if}
+      {#if game.bg}
+        <button class="b" onclick={() => game.act({ type: 'bg', data: null })}>{t.removeBg}</button>
+        <div class="align">
+          <span class="lbl">{t.alignGrid}</span>
+          <p class="hint">{t.alignHint}</p>
+          <label class="arow">{t.squaresAcross}
+            <span class="step">
+              <button class="mini" onclick={() => game.act({ type: 'map', cols: map.cols - 1 })}>−</button>
+              <input type="number" min="8" max="60" value={map.cols} onchange={(e) => game.act({ type: 'map', cols: +e.currentTarget.value })} />
+              <button class="mini" onclick={() => game.act({ type: 'map', cols: map.cols + 1 })}>+</button>
+            </span>
+            <small>× {map.rows}</small>
+          </label>
+          <label class="arow">{t.shiftX}<input type="range" min="-1" max="1" step="0.02" value={map.bgX ?? 0} oninput={(e) => game.act({ type: 'map', bgX: +e.currentTarget.value })} /></label>
+          <label class="arow">{t.shiftY}<input type="range" min="-1" max="1" step="0.02" value={map.bgY ?? 0} oninput={(e) => game.act({ type: 'map', bgY: +e.currentTarget.value })} /></label>
+          <label class="arow">{t.zoomImg}<input type="range" min="0.8" max="1.2" step="0.005" value={map.bgScale ?? 1} oninput={(e) => game.act({ type: 'map', bgScale: +e.currentTarget.value })} /></label>
+          <label class="chk"><input type="checkbox" checked={map.gridOn !== false} onchange={(e) => game.act({ type: 'map', gridOn: e.currentTarget.checked })} /> {t.showGrid}</label>
+          <button class="b" onclick={() => game.act({ type: 'map', bgX: 0, bgY: 0, bgScale: 1 })}>{t.resetAlign}</button>
+        </div>
+      {/if}
 
       <span class="lbl">{t.gridSize}</span>
       <div class="row">
@@ -219,6 +238,13 @@
   .mi b { color: #f4e6c4; }
   .mi small { color: var(--muted); font-size: 0.82rem; }
   .mapset { display: grid; gap: 6px; }
+  .align { display: grid; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(127, 211, 230, 0.35); background: rgba(127, 211, 230, 0.06); }
+  .hint { margin: 0; font-size: 0.86rem; color: var(--muted); font-style: italic; }
+  .arow { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 6px; font-size: 0.88rem; color: #cfc3a8; }
+  .arow input[type='range'] { width: 100%; accent-color: #e8c66e; }
+  .step { display: inline-flex; gap: 4px; align-items: center; }
+  .step input { width: 52px; padding: 3px 4px; text-align: center; border-radius: 5px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.4); color: var(--text); font: inherit; }
+  .arow small { color: var(--muted); }
   .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .preset { height: 44px; border-radius: 7px; cursor: pointer; color: #fff; font-family: var(--display); font-size: 0.6rem; text-shadow: 0 1px 3px #000; border: 2px solid transparent; }
   .preset.active { border-color: var(--gold-2); box-shadow: 0 0 10px rgba(217, 180, 90, 0.5); }
