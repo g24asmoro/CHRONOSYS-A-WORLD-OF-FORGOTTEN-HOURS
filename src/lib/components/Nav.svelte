@@ -11,7 +11,8 @@
     { id: 'world', href: './index.html' },
     { id: 'species', href: './species.html' },
     { id: 'shop', href: './shop.html' },
-    { id: 'chronicle', href: './chronicle.html' }
+    { id: 'chronicle', href: './chronicle.html' },
+    { id: 'play', href: './play.html' }
   ];
   const active = page === 'home' ? 'world' : page;
   const hrefOf = (l) => (l.id === 'world' && home ? '#top' : l.href);

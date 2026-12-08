@@ -13,7 +13,8 @@ export default defineConfig({
         main: page('./index.html'),
         species: page('./species.html'),
         shop: page('./shop.html'),
-        chronicle: page('./chronicle.html')
+        chronicle: page('./chronicle.html'),
+        play: page('./play.html')
       }
     }
   }
