@@ -5,6 +5,7 @@
   import { pregens, pregenById } from '../data/pregens.js';
   import { monsters, monsterById } from '../data/monsters.js';
   import { CONDITIONS } from '../rules.js';
+  import ModulePanel from './ModulePanel.svelte';
 
   let { selected = $bindable(null), viewChar = $bindable(null) } = $props();
 
@@ -12,11 +13,11 @@
   const map = $derived(game.doc.map);
   const tk = $derived(game.doc.tokens.find((x) => x.id === selected));
   const mon = $derived(tk?.kind === 'monster' ? monsterById[tk.ref] : null);
-  let section = $state('token');
+  let section = $state('module');
   let amount = $state('');
 
   $effect(() => {
-    if (tk?.kind === 'pc') { viewChar = tk.ref; section = 'token'; }
+    if (tk?.kind === 'pc') viewChar = tk.ref;
     else if (tk) section = 'token';
   });
 
@@ -57,13 +58,16 @@
 
 <div class="dm">
   <nav class="seg">
+    <button class:active={section === 'module'} onclick={() => (section = 'module')}><Icon name="book" size={14} /> {t.module}</button>
     <button class:active={section === 'token'} onclick={() => (section = 'token')}><Icon name="pin" size={14} /> Token</button>
     <button class:active={section === 'monsters'} onclick={() => (section = 'monsters')}><Icon name="swords" size={14} /> {t.monsters}</button>
     <button class:active={section === 'map'} onclick={() => (section = 'map')}><Icon name="compass" size={14} /> Map</button>
     <button class:active={section === 'players'} onclick={() => (section = 'players')}><Icon name="users" size={14} /> {t.players}</button>
   </nav>
 
-  {#if section === 'token'}
+  {#if section === 'module'}
+    <ModulePanel />
+  {:else if section === 'token'}
     {#if !tk}
       <p class="empty">{t.selectToken}</p>
     {:else if tk.kind === 'pc'}
@@ -87,9 +91,15 @@
         </div>
         <div class="atks">
           {#each mon.attacks as a}
-            <button class="atk" onclick={() => game.attack(a.name, a.hit, a.damage, { who: tk.name, dtype: a.type })}>
-              <b>{a.name}</b><span>+{a.hit} · {a.damage} {a.type}</span>
-            </button>
+            {#if a.save}
+              <button class="atk save" onclick={() => game.act({ type: 'roll', label: `${a.name} — recharge ${a.recharge}`, notation: '1d6', who: tk.name })} title={a.note}>
+                <b>{a.name}</b><span>DC {a.saveDC} {a.save} · recharge {a.recharge}</span>
+              </button>
+            {:else}
+              <button class="atk" onclick={() => game.attack(a.name, a.hit, a.damage, { who: tk.name, dtype: a.type })} title={a.note}>
+                <b>{a.name}{#if a.note} <small>({a.note})</small>{/if}</b><span>+{a.hit} · {a.damage} {a.type}</span>
+              </button>
+            {/if}
           {/each}
         </div>
         {#if mon.notes}<p class="notes">{mon.notes}</p>{/if}
@@ -165,7 +175,7 @@
 
 <style>
   .dm { display: grid; gap: 10px; }
-  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
   .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 6px; cursor: pointer; color: var(--muted); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); font-family: var(--display); font-size: 0.6rem; letter-spacing: 0.03em; }
   .seg button.active { color: #2a1a0c; background: linear-gradient(180deg, #f6dc92, #c99a45); border-color: #f4d98b; }
   .empty { margin: 4px 0; color: var(--muted); font-style: italic; font-size: 0.95rem; }
@@ -193,6 +203,9 @@
   .atk { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 7px; cursor: pointer; text-align: left; color: inherit; background: rgba(217, 80, 60, 0.1); border: 1px solid rgba(217, 80, 60, 0.4); }
   .atk:hover { background: rgba(217, 80, 60, 0.2); }
   .atk b { color: #f4e6c4; }
+  .atk b small { color: var(--muted); font-weight: 400; }
+  .atk.save { background: rgba(127, 150, 230, 0.1); border-color: rgba(127, 150, 230, 0.45); }
+  .atk.save span { color: #c6cff3; }
   .atk span { font-size: 0.85rem; color: #f3c6b9; }
   .notes { margin: 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
   .conds { display: flex; flex-wrap: wrap; gap: 3px; }

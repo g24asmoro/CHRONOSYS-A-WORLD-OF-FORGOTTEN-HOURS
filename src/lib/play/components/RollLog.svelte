@@ -27,6 +27,13 @@
             <span class="bd">{#each strike(e.text) as p}{#if p.x}<s>{p.x}</s>{:else}{p.v}{/if}{/each}</span>
             {#if n === 'crit'}<span class="tag">{t.nat20}</span>{:else if n === 'fumble'}<span class="tag">{t.nat1}</span>{/if}
           </div>
+          {#if e.dmgPending && !e.dmg && (e.by === game.me.id || game.isDM)}
+            <button class="dmgbtn" class:crit={e.dmgPending.crit} onclick={() => game.act({ type: 'attack-damage', id: e.id })}>
+              🎲 {t.rollDamage} <b>{e.dmgPending.notation}</b> {e.dmgPending.type}{#if e.dmgPending.crit} · {t.crit}! ×2{/if}
+            </button>
+          {:else if e.dmgPending && !e.dmg}
+            <div class="waiting">{t.damagePending}</div>
+          {/if}
           {#if e.dmg}
             <div class="res dmg">
               <span class="total">{e.dmg.total}</span>
@@ -64,5 +71,10 @@
   .bd { font-size: 0.88rem; color: #b3a891; }
   .bd s { opacity: 0.5; }
   .tag { font-family: var(--display); font-size: 0.6rem; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: #f4e6c4; }
+  .dmgbtn { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; color: #f3c6b9; background: rgba(217, 80, 60, 0.16); border: 1px solid rgba(217, 80, 60, 0.6); transition: filter 0.15s; }
+  .dmgbtn:hover { filter: brightness(1.25); }
+  .dmgbtn b { color: #fff; font-family: var(--display); font-size: 0.8rem; }
+  .dmgbtn.crit { border-color: #8fe39a; box-shadow: 0 0 10px rgba(95, 191, 106, 0.5); }
+  .waiting { margin-top: 4px; font-size: 0.82rem; color: #8f846f; font-style: italic; }
   .text { margin-top: 3px; font-size: 0.9rem; color: #cfc3a8; }
 </style>

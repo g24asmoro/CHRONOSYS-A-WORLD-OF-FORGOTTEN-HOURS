@@ -33,8 +33,9 @@
           {:else if s === 12}<polygon points="20,3 33,9 37,23 29,36 11,36 3,23 7,9" />
           {:else if s === 20}<polygon points="20,2 36,11 36,29 20,38 4,29 4,11" />
           {:else}<circle cx="20" cy="20" r="16" />{/if}
+          <!-- centroid of each shape (the triangle's centre sits lower) -->
+          <text x="20" y={s === 4 ? 25.5 : s === 10 ? 21.5 : 20.5} text-anchor="middle" dominant-baseline="central" class="num" class:small={s >= 10}>{s === 100 ? '%' : s}</text>
         </svg>
-        <span>{s === 100 ? '%' : s}</span>
       </button>
     {/each}
   </div>
@@ -59,11 +60,12 @@
   .dice { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .die { position: relative; aspect-ratio: 1; padding: 0; cursor: pointer; background: none; border: 0; display: grid; place-items: center; transition: transform 0.15s; }
   .die svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .die svg * { fill: rgba(217, 180, 90, 0.1); stroke: var(--gold); stroke-width: 1.6; }
-  .die span { position: relative; font-family: var(--display); font-weight: 700; font-size: 0.82rem; color: #f6ead0; }
+  .die svg :is(polygon, rect, circle) { fill: rgba(217, 180, 90, 0.1); stroke: var(--gold); stroke-width: 1.6; }
+  .die svg .num { fill: #f6ead0; stroke: none; font-family: var(--display); font-weight: 700; font-size: 13px; }
+  .die svg .num.small { font-size: 11px; }
   .die:hover { transform: translateY(-2px) rotate(-6deg); }
-  .die:hover svg * { fill: rgba(217, 180, 90, 0.25); }
-  .d20 svg * { fill: rgba(217, 180, 90, 0.22); stroke-width: 2; }
+  .die:hover svg :is(polygon, rect, circle) { fill: rgba(217, 180, 90, 0.25); }
+  .d20 svg :is(polygon, rect, circle) { fill: rgba(217, 180, 90, 0.22); stroke-width: 2; }
   .custom { display: flex; gap: 6px; }
   .custom input { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.35); color: var(--text); font: inherit; font-size: 1rem; }
   .custom input.bad { border-color: #d9503c; }

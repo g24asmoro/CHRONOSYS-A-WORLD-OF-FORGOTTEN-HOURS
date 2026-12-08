@@ -10,6 +10,7 @@ import { derive } from './rules.js';
 import { pregenById } from './data/pregens.js';
 import { monsterById } from './data/monsters.js';
 import { EFFECTS, effectsFor, effectForSpell } from './data/effects.js';
+import { maps } from './modules/maps.js';
 
 const PREFIX = 'chronosys-v1-';
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -36,7 +37,9 @@ function freshDoc(code) {
     players: {},            // clientId -> { name, charId, online }
     chars: {},              // charId -> runtime state of a pre-made character
     tokens: [],             // map tokens
-    map: { cols: 30, rows: 20, preset: 'stone', bgId: null, fog: [], fogOn: false },
+    map: { cols: 30, rows: 20, preset: 'stone', bgId: null, fog: [], fogOn: false, layout: null },
+    handout: null,          // scene card shown to players { id, title, text, image }
+    module: { id: null, scene: null },
     initiative: { list: [], turn: 0, round: 1 },
     log: []
   };
@@ -59,6 +62,7 @@ class Game {
   bg = $state(null);             // uploaded map background (data URL)
   me = $state({ id: clientId(), name: store.get('chronosys-name') ?? '' });
   pings = $state([]);            // transient pings [{id,x,y,color}]
+  templates = $state([]);        // transient area templates shown to everyone
   lastRoll = $state(null);       // latest visible roll, for the dice animation
   advMode = $state(null);        // 'adv' | 'dis' | null — the dice-tray toggle
   hiddenRolls = $state(false);   // DM: roll secretly
@@ -84,6 +88,9 @@ class Game {
     this.bg = store.get('chronosys-bg-' + code);
     for (const p of Object.values(this.doc.players)) p.online = false;
     for (const ch of Object.values(this.doc.chars)) { ch.effects ??= []; ch.name ??= null; }
+    this.doc.map.layout ??= null;
+    this.doc.handout ??= null;
+    this.doc.module ??= { id: null, scene: null };
     store.set('chronosys-last-host', code);
     this.#openHostPeer(0);
     return code;
@@ -190,6 +197,7 @@ class Game {
     if (msg?.t === 'state') this.doc = msg.doc;
     else if (msg?.t === 'bg') this.bg = msg.data;
     else if (msg?.t === 'ping') this.#showPing(msg.ping);
+    else if (msg?.t === 'template') this.#showTemplate(msg.tpl);
     else if (msg?.t === 'roll') this.lastRoll = msg.entry;
     else if (msg?.t === 'kicked') { this.leave(); this.error = 'kicked'; }
   }
@@ -284,22 +292,31 @@ class Game {
         break;
       }
       case 'attack': {
-        // To-hit and damage in one go; damage dice double automatically on a crit.
-        let hitRoll, dmgRoll = null;
-        try {
-          hitRoll = rollDice(d20(+it.hit || 0, it.mode ?? null) + (it.hitDice ? `+${it.hitDice}` : ''));
-          const crit = hitRoll.natural !== null && hitRoll.natural >= (it.critOn ?? 20);
-          if (it.damage) dmgRoll = { ...rollDice(it.damage, { crit }), crit };
-        } catch { return; }
+        // Roll to-hit only. Damage is rolled afterwards from the log (button), crits double the dice.
+        let hitRoll;
+        try { hitRoll = rollDice(d20(+it.hit || 0, it.mode ?? null) + (it.hitDice ? `+${it.hitDice}` : '')); } catch { return; }
+        const crit = hitRoll.natural !== null && hitRoll.natural >= (it.critOn ?? 20);
+        let pending = null;
+        if (it.damage) { try { rollDice(it.damage); pending = { notation: String(it.damage), type: it.dtype ?? '', crit }; } catch {} }
         const entry = {
           id: uid(), t: Date.now(), by: from, who: it.who || who, label: String(it.label ?? '').slice(0, 80),
           notation: hitRoll.notation, total: hitRoll.total, text: breakdown(hitRoll), natural: hitRoll.natural,
           critOn: it.critOn ?? 20, kind: 'attack', hidden: dm && (it.hidden ?? this.hiddenRolls),
-          dmg: dmgRoll && { total: dmgRoll.total, text: breakdown(dmgRoll), notation: dmgRoll.notation, crit: dmgRoll.crit, type: it.dtype ?? '' }
+          dmgPending: pending, dmg: null
         };
         doc.log.push(entry);
         if (doc.log.length > LOG_MAX) doc.log.splice(0, doc.log.length - LOG_MAX);
         this.#broadcastRoll(entry);
+        break;
+      }
+      case 'attack-damage': {
+        const e = doc.log.find((x) => x.id === it.id);
+        if (!e || !e.dmgPending || e.dmg) return;
+        if (!(dm || e.by === from)) return;
+        let r;
+        try { r = rollDice(e.dmgPending.notation, { crit: e.dmgPending.crit }); } catch { return; }
+        e.dmg = { total: r.total, text: breakdown(r), notation: r.notation, crit: e.dmgPending.crit, type: e.dmgPending.type };
+        this.#broadcastRoll({ ...e, id: e.id + '-dmg', kind: 'damage', label: e.label, total: r.total, natural: null, text: breakdown(r) });
         break;
       }
       case 'cast': {
@@ -403,6 +420,12 @@ class Game {
         if (tk) tk.name = name || pregenById[it.charId].name;
         break;
       }
+      case 'template': {
+        const tpl = { id: uid(), shape: String(it.shape), a: it.a, b: it.b, who, color: it.color ?? '#f4d98b' };
+        this.#showTemplate(tpl);
+        for (const c of this.#conns.values()) this.#send(c, { t: 'template', tpl });
+        return; // like pings, templates don't change the document
+      }
       case 'ping': {
         const ping = { id: uid(), x: +it.x, y: +it.y, color: it.color ?? '#f4d98b', who };
         this.#showPing(ping);
@@ -415,12 +438,49 @@ class Game {
         if (!dm) return;
         const m = monsterById[it.monsterId];
         if (!m) return;
-        const n = doc.tokens.filter((t) => t.ref === m.id).length + 1;
-        doc.tokens.push({
-          id: uid(), kind: 'monster', ref: m.id, name: `${m.name} ${n}`, size: m.size,
-          x: clamp(it.x ?? 2, 0, doc.map.cols - m.size), y: clamp(it.y ?? 2, 0, doc.map.rows - m.size),
-          hp: m.hp, maxHp: m.hp, color: m.color, conditions: [], hidden: false, hpHidden: true
+        this.#spawn(m, it.x, it.y, it.hp);
+        break;
+      }
+      case 'spawn-group': {
+        if (!dm) return;
+        const before = new Set(doc.tokens.map((t) => t.id));
+        for (const [mid, x, y, hp] of it.monsters ?? []) { const m = monsterById[mid]; if (m) this.#spawn(m, x, y, hp); }
+        // An encounter starts combat: roll initiative (or add the newcomers to the running order).
+        if (it.rollInit !== false) {
+          const fresh = doc.tokens.filter((t) => !before.has(t.id)).map((t) => t.id);
+          this.#rollInitiative(from, doc.initiative.list.length ? fresh : null);
+        }
+        break;
+      }
+      case 'load-map': {
+        if (!dm) return;
+        const L = maps[it.mapId];
+        if (!L) return;
+        Object.assign(doc.map, { cols: L.cols, rows: L.rows, layout: L.id, fog: [], fogOn: false, bgId: null });
+        if (this.bg) { this.bg = null; store.set('chronosys-bg-' + this.#code, null); for (const c of this.#conns.values()) this.#send(c, { t: 'bg', data: null, id: null }); }
+        if (it.clearMonsters !== false) {
+          const gone = new Set(doc.tokens.filter((t) => t.kind === 'monster').map((t) => t.id));
+          doc.tokens = doc.tokens.filter((t) => !gone.has(t.id));
+          doc.initiative.list = doc.initiative.list.filter((e) => !gone.has(e.id));
+        }
+        // Gather the heroes around the map's starting point.
+        const [sx, sy] = L.start;
+        const spots = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
+        doc.tokens.filter((t) => t.kind === 'pc').forEach((t, i) => {
+          const [dx, dy] = spots[i % spots.length];
+          t.x = clamp(sx + dx, 0, L.cols - 1);
+          t.y = clamp(sy + dy, 0, L.rows - 1);
         });
+        break;
+      }
+      case 'handout': {
+        if (!dm) return;
+        doc.handout = it.title || it.text ? { id: uid(), title: String(it.title ?? '').slice(0, 120), text: String(it.text ?? '').slice(0, 4000), image: it.image ?? null } : null;
+        break;
+      }
+      case 'module-scene': {
+        if (!dm) return;
+        doc.module = { id: it.id ?? null, scene: it.scene ?? null };
         break;
       }
       case 'token': {
@@ -452,6 +512,7 @@ class Game {
       case 'fog-on': { if (dm) doc.map.fogOn = !!it.on; break; }
       case 'map': {
         if (!dm) return;
+        if (it.preset) doc.map.layout = null;
         if (it.cols) doc.map.cols = clamp(it.cols, 8, 60);
         if (it.rows) doc.map.rows = clamp(it.rows, 6, 40);
         if (it.preset) doc.map.preset = it.preset;
@@ -468,18 +529,7 @@ class Game {
       }
       case 'init-roll': {
         if (!dm) return;
-        const list = [];
-        for (const t of doc.tokens) {
-          let bonus = 0;
-          if (t.kind === 'pc') bonus = derive(pregenById[t.ref]).initiative;
-          else bonus = Math.floor(((monsterById[t.ref]?.dex ?? 10) - 10) / 2);
-          const r = rollDice(d20(bonus));
-          list.push({ id: t.id, name: t.name, value: r.total, bonus });
-        }
-        list.sort((a, b) => b.value - a.value || b.bonus - a.bonus);
-        doc.initiative = { list, turn: 0, round: 1 };
-        doc.log.push({ id: uid(), t: Date.now(), by: from, who: 'DM', label: 'Initiative', notation: '', total: null,
-          text: list.map((e) => `${e.name} ${e.value}`).join(' · '), natural: null, kind: 'info', hidden: false });
+        this.#rollInitiative(from, null);
         break;
       }
       case 'init-next': {
@@ -533,6 +583,41 @@ class Game {
     return true;
   }
 
+  /** Roll initiative for every token (ids = null) or add just these tokens to the running order. */
+  #rollInitiative(from, ids) {
+    const doc = this.doc;
+    const rollFor = (t) => {
+      const bonus = t.kind === 'pc' ? derive(pregenById[t.ref]).initiative : Math.floor(((monsterById[t.ref]?.dex ?? 10) - 10) / 2);
+      return { id: t.id, name: t.name, value: rollDice(d20(bonus)).total, bonus };
+    };
+    const byOrder = (a, b) => b.value - a.value || b.bonus - a.bonus;
+    let rolled;
+    if (!ids) {
+      rolled = doc.tokens.map(rollFor).sort(byOrder);
+      doc.initiative = { list: rolled, turn: 0, round: 1 };
+    } else {
+      const current = doc.initiative.list[doc.initiative.turn]?.id;
+      rolled = doc.tokens.filter((t) => ids.includes(t.id)).map(rollFor);
+      const list = [...doc.initiative.list, ...rolled].sort(byOrder);
+      doc.initiative.list = list;
+      doc.initiative.turn = Math.max(0, list.findIndex((e) => e.id === current));
+    }
+    if (!rolled.length) return;
+    doc.log.push({ id: uid(), t: Date.now(), by: from, who: 'DM', label: 'Initiative', notation: '', total: null,
+      text: rolled.sort(byOrder).map((e) => `${e.name} ${e.value}`).join(' · '), natural: null, kind: 'info', hidden: false });
+  }
+
+  #spawn(m, x, y, hp) {
+    const doc = this.doc;
+    const n = doc.tokens.filter((t) => t.ref === m.id).length + 1;
+    const maxHp = Number.isFinite(+hp) && +hp > 0 ? +hp : m.hp;
+    doc.tokens.push({
+      id: uid(), kind: 'monster', ref: m.id, name: `${m.name} ${n}`, size: m.size,
+      x: clamp(x ?? 2, 0, doc.map.cols - m.size), y: clamp(y ?? 2, 0, doc.map.rows - m.size),
+      hp: maxHp, maxHp, color: m.color, conditions: [], hidden: false, hpHidden: true
+    });
+  }
+
   #ensureToken(charId) {
     const doc = this.doc;
     if (doc.tokens.some((t) => t.kind === 'pc' && t.ref === charId)) return;
@@ -548,6 +633,11 @@ class Game {
     for (const [id, c] of this.#conns) {
       if (!entry.hidden || id === entry.by) this.#send(c, { t: 'roll', entry });
     }
+  }
+
+  #showTemplate(tpl) {
+    this.templates = [...this.templates.filter((x) => x.who !== tpl.who), tpl];
+    setTimeout(() => (this.templates = this.templates.filter((x) => x.id !== tpl.id)), 6000);
   }
 
   #showPing(ping) {

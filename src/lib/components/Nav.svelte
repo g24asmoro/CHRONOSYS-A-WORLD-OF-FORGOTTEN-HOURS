@@ -4,7 +4,7 @@
   import { i18n } from '../i18n.svelte.js';
 
   let { page = 'home' } = $props();
-  const home = page === 'home';
+  const home = $derived(page === 'home');
 
   // One link per page. "World" is the landing page (history, map, factions, gods).
   const links = [
@@ -14,7 +14,7 @@
     { id: 'chronicle', href: './chronicle.html' },
     { id: 'play', href: './play.html' }
   ];
-  const active = page === 'home' ? 'world' : page;
+  const active = $derived(page === 'home' ? 'world' : page);
   const hrefOf = (l) => (l.id === 'world' && home ? '#top' : l.href);
 
   let scrolled = $state(false);

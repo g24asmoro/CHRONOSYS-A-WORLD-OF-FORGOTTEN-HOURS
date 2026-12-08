@@ -98,7 +98,9 @@ export const ui = {
       dice: 'Dice', custom: 'e.g. 2d6+3', adv: 'Advantage', dis: 'Disadvantage', normal: 'Normal', hidden: 'Secret roll',
       log: 'Roll Log', clear: 'Clear', nat20: 'Natural 20!', nat1: 'Natural 1', secret: 'secret',
       // map
+      rollDamage: 'Roll damage', damagePending: 'damage not rolled yet',
       tools: { move: 'Move', measure: 'Measure', ping: 'Ping', fogHide: 'Hide area', fogReveal: 'Reveal area' },
+      shapes: { ruler: 'Ruler', circle: 'Sphere', cone: 'Cone', cube: 'Cube', line: 'Line' },
       fog: 'Fog of war', fogAll: 'Hide all', fogNone: 'Reveal all', background: 'Background', upload: 'Upload image',
       removeBg: 'Remove image', gridSize: 'Grid', presets: { stone: 'Stone', parchment: 'Parchment', grass: 'Grass', dark: 'Dungeon' },
       monsters: 'Monsters', addMonster: 'Add to map', ft: 'ft',
@@ -110,7 +112,14 @@ export const ui = {
       viewSheet: 'Viewing',
       effects: 'Active effects',
       rename: 'Rename hero',
-      heroName: 'Hero name'
+      heroName: 'Hero name',
+      module: 'Module', modules: 'Adventure modules', pickModule: 'Choose a module', scenes: 'Scenes', npcs: 'NPCs', checks: 'Checks',
+      readAloud: 'Read aloud', showPlayers: 'Show to players', hideHandout: 'Hide from players', dmNotes: 'DM notes (secret)',
+      loadMap: (n) => `Load map: ${n}`, spawnEnemies: 'Place enemies', goal: 'Session goal', branches: 'If players go off track',
+      rules: 'Key rules', locations: 'Locations', handoutShown: 'Shown to players', close: 'Close', mapLoaded: 'Map loaded',
+      noDC: 'no roll', sceneImage: 'Scene image',
+      showNotes: (n) => `Show (${n})`, hideNotes: 'Hide',
+      panelLeft: 'left panel', panelRight: 'right panel', showPanel: 'Show', hidePanel: 'Hide', dmTools: 'DM tools', sheetTitle: 'Character sheet'
     },
     peoples: 'Peoples',
 
@@ -277,7 +286,9 @@ export const ui = {
       hit: 'Serang', dmg: 'Damage', crit: 'Crit', recharge: { short: 'short rest', long: 'long rest' },
       dice: 'Dadu', custom: 'mis. 2d6+3', adv: 'Advantage', dis: 'Disadvantage', normal: 'Normal', hidden: 'Lemparan rahasia',
       log: 'Log Lemparan', clear: 'Bersihkan', nat20: 'Natural 20!', nat1: 'Natural 1', secret: 'rahasia',
+      rollDamage: 'Lempar damage', damagePending: 'damage belum dilempar',
       tools: { move: 'Gerak', measure: 'Ukur', ping: 'Ping', fogHide: 'Tutup area', fogReveal: 'Buka area' },
+      shapes: { ruler: 'Penggaris', circle: 'Bulat', cone: 'Kerucut', cube: 'Kubus', line: 'Garis' },
       fog: 'Fog of war', fogAll: 'Tutup semua', fogNone: 'Buka semua', background: 'Latar', upload: 'Unggah gambar',
       removeBg: 'Hapus gambar', gridSize: 'Grid', presets: { stone: 'Batu', parchment: 'Perkamen', grass: 'Rumput', dark: 'Dungeon' },
       monsters: 'Monster', addMonster: 'Tambah ke peta', ft: 'kaki',
@@ -287,7 +298,14 @@ export const ui = {
       viewSheet: 'Melihat',
       effects: 'Efek aktif',
       rename: 'Ganti nama hero',
-      heroName: 'Nama hero'
+      heroName: 'Nama hero',
+      module: 'Modul', modules: 'Modul petualangan', pickModule: 'Pilih modul', scenes: 'Adegan', npcs: 'NPC', checks: 'Check',
+      readAloud: 'Narasi', showPlayers: 'Tampilkan ke pemain', hideHandout: 'Sembunyikan dari pemain', dmNotes: 'Catatan DM (rahasia)',
+      loadMap: (n) => `Muat peta: ${n}`, spawnEnemies: 'Tempatkan musuh', goal: 'Tujuan sesi', branches: 'Jika pemain keluar jalur',
+      rules: 'Aturan penting', locations: 'Lokasi', handoutShown: 'Tampil di pemain', close: 'Tutup', mapLoaded: 'Peta dimuat',
+      noDC: 'tanpa roll', sceneImage: 'Gambar adegan',
+      showNotes: (n) => `Tampilkan (${n})`, hideNotes: 'Sembunyikan',
+      panelLeft: 'panel kiri', panelRight: 'panel kanan', showPanel: 'Tampilkan', hidePanel: 'Sembunyikan', dmTools: 'Alat DM', sheetTitle: 'Lembar karakter'
     },
     peoples: 'Penduduk',
 

@@ -5,6 +5,9 @@
   import { pregenById } from '../data/pregens.js';
   import { classes } from '../data/classes.js';
   import { EFFECTS } from '../data/effects.js';
+  import { maps } from '../modules/maps.js';
+  import MapArt from './MapArt.svelte';
+  import { template as makeTemplate, SHAPES } from '../templates.js';
 
   let { selected = $bindable(null) } = $props();
 
@@ -21,6 +24,33 @@
   let vp;                         // viewport element
   let drag = $state(null);        // { id, x, y } token being dragged (cell units, fractional)
   let measure = $state(null);     // { a:[x,y], b:[x,y] } in cells
+  let shape = $state('ruler');    // measure shape: ruler | circle | cone | cube | line
+  const live = $derived(measure ? makeTemplate(shape, measure.a, measure.b, map.cols, map.rows) : null);
+  // Label box sized from its text (Cinzel caps ≈ 9.5px per character at 14px).
+  const boxW = (txt) => Math.round(String(txt).length * 9.5 + 22);
+  const tplText = (tp) => (tp.who ? `${tp.label} · ${tp.who}` : tp.label);
+  const dragText = () => `${moveFt(drag.sx, drag.sy, drag.x, drag.y)} ${t.ft}`;
+  const labelX = (tp) => (tp.shape === 'ruler' ? tp.line[1][0] : tp.a[0]) * CELL + 14;
+  const labelY = (tp) => (tp.shape === 'ruler' ? tp.line[1][1] : tp.a[1]) * CELL - 14;
+  // 5e movement: every square (diagonals too) costs 5 ft.
+  const moveFt = (x1, y1, x2, y2) => Math.max(Math.abs(Math.round(x2) - x1), Math.abs(Math.round(y2) - y1)) * 5;
+
+  // Movement trails: whenever a token's square changes, show the path and distance for a moment.
+  let trails = $state([]);
+  const lastPos = new Map();
+  $effect(() => {
+    for (const tk of game.doc.tokens) {
+      const prev = lastPos.get(tk.id);
+      if (prev && (prev.x !== tk.x || prev.y !== tk.y)) {
+        const tr = { id: tk.id + '-' + Date.now(), from: [prev.x, prev.y], to: [tk.x, tk.y], size: tk.size, ft: moveFt(prev.x, prev.y, tk.x, tk.y) };
+        trails = [...trails.filter((x) => !x.id.startsWith(tk.id + '-')), tr];
+        setTimeout(() => (trails = trails.filter((x) => x.id !== tr.id)), 2600);
+      }
+      lastPos.set(tk.id, { x: tk.x, y: tk.y });
+    }
+  });
+
+  const shared = $derived(game.templates.map((tp) => ({ ...makeTemplate(tp.shape, tp.a, tp.b, map.cols, map.rows), who: tp.who, id: tp.id })));
   let paint = $state(null);       // Set of cells being painted with fog
   let pan = null;
   const pointers = new Map();
@@ -72,7 +102,7 @@
     if (e.button === 2 || e.button === 1) { pan = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; return; }
     if (tool === 'move' && tk) {
       selected = tk.id;
-      if (canMove(tk)) drag = { id: tk.id, ox: cx - tk.x, oy: cy - tk.y, x: tk.x, y: tk.y };
+      if (canMove(tk)) drag = { id: tk.id, ox: cx - tk.x, oy: cy - tk.y, x: tk.x, y: tk.y, sx: tk.x, sy: tk.y, size: tk.size };
       return;
     }
     if (tool === 'move') { selected = tk?.id ?? null; pan = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; return; }
@@ -111,7 +141,12 @@
       paint = null;
     }
     pan = null;
-    if (measure) setTimeout(() => (measure = null), 1200);
+    if (measure) {
+      const m = measure;
+      measure = null;
+      // Share what was measured so everyone sees the area for a few seconds.
+      if (Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]) > 0.4) game.act({ type: 'template', shape, a: m.a, b: m.b });
+    }
   }
 
   function addPaint(cx, cy) {
@@ -149,6 +184,22 @@
     {#each tools as [id, label, icon]}
       <button class:active={tool === id} onclick={() => (tool = id)} title={label}><Icon name={icon} size={18} /><span>{label}</span></button>
     {/each}
+    {#if tool === 'measure'}
+      <span class="shapes">
+        {#each SHAPES as sh}
+          <button class="shape" class:active={shape === sh} onclick={() => (shape = sh)} title={t.shapes[sh]}>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              {#if sh === 'ruler'}<path d="M3 17L17 3M5 15l2 2M8 12l2 2M11 9l2 2M14 6l2 2" />
+              {:else if sh === 'circle'}<circle cx="10" cy="10" r="7" />
+              {:else if sh === 'cone'}<path d="M3 10L17 3V17Z" />
+              {:else if sh === 'cube'}<rect x="3.5" y="3.5" width="13" height="13" />
+              {:else}<rect x="2" y="8" width="16" height="4" />{/if}
+            </svg>
+            <span>{t.shapes[sh]}</span>
+          </button>
+        {/each}
+      </span>
+    {/if}
     <div class="sep"></div>
     <button onclick={fit} title="Fit"><Icon name="search" size={18} /></button>
   </div>
@@ -166,12 +217,13 @@
     aria-label="Battle map"
   >
     <div class="plane preset-{map.preset}" style="width:{W}px;height:{H}px;transform:translate({view.x}px,{view.y}px) scale({view.z})">
+      {#if map.layout && maps[map.layout]}<MapArt layout={maps[map.layout]} cell={CELL} />{/if}
       {#if game.bg}<img class="bg" src={game.bg} alt="" draggable="false" />{/if}
 
       <svg class="grid" width={W} height={H}>
         <defs>
           <pattern id="cell" width={CELL} height={CELL} patternUnits="userSpaceOnUse">
-            <path d="M {CELL} 0 L 0 0 0 {CELL}" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
+            <path d="M {CELL} 0 L 0 0 0 {CELL}" fill="none" stroke={map.layout ? "rgba(0,0,0,0.22)" : "rgba(0,0,0,0.35)"} stroke-width="1" />
           </pattern>
         </defs>
         <rect width={W} height={H} fill="url(#cell)" />
@@ -224,16 +276,47 @@
 
       <!-- measure + pings -->
       <svg class="overlay" width={W} height={H}>
-        {#if measure}
-          {@const ax = (Math.floor(measure.a[0]) + 0.5) * CELL}
-          {@const ay = (Math.floor(measure.a[1]) + 0.5) * CELL}
-          {@const bx = (Math.floor(measure.b[0]) + 0.5) * CELL}
-          {@const by = (Math.floor(measure.b[1]) + 0.5) * CELL}
-          <line x1={ax} y1={ay} x2={bx} y2={by} class="ruler" />
-          <circle cx={ax} cy={ay} r="6" class="rdot" /><circle cx={bx} cy={by} r="6" class="rdot" />
-          <g transform="translate({bx + 14} {by - 14})">
-            <rect x="-6" y="-20" width="78" height="28" rx="6" class="rlabel" />
-            <text x="33" y="0" text-anchor="middle" class="rtext">{feet(measure.a, measure.b)} {t.ft}</text>
+        {#each [...shared, ...(live ? [{ ...live, id: 'live', who: '' }] : [])] as tp (tp.id)}
+          <g class="tpl" class:live={tp.id === 'live'}>
+            {#each tp.cells as c}<rect x={(c % map.cols) * CELL} y={Math.floor(c / map.cols) * CELL} width={CELL} height={CELL} class="hit" />{/each}
+            {#if tp.shape === 'ruler'}
+              <line x1={tp.line[0][0] * CELL} y1={tp.line[0][1] * CELL} x2={tp.line[1][0] * CELL} y2={tp.line[1][1] * CELL} class="ruler" />
+              <circle cx={tp.line[0][0] * CELL} cy={tp.line[0][1] * CELL} r="6" class="rdot" /><circle cx={tp.line[1][0] * CELL} cy={tp.line[1][1] * CELL} r="6" class="rdot" />
+            {:else if tp.circle}
+              <circle cx={tp.circle.cx * CELL} cy={tp.circle.cy * CELL} r={tp.circle.r * CELL} class="area" />
+            {:else if tp.rect}
+              <rect x={tp.rect.x * CELL} y={tp.rect.y * CELL} width={tp.rect.w * CELL} height={tp.rect.h * CELL} class="area" />
+            {:else if tp.poly}
+              <polygon points={tp.poly.map(([x, y]) => `${x * CELL},${y * CELL}`).join(' ')} class="area" />
+            {/if}
+            <circle cx={tp.a[0] * CELL} cy={tp.a[1] * CELL} r="5" class="rdot" />
+            <g transform="translate({labelX(tp)} {labelY(tp)})">
+              <rect x="0" y="-14" width={boxW(tplText(tp))} height="28" rx="6" class="rlabel" />
+              <text x={boxW(tplText(tp)) / 2} y="0" text-anchor="middle" dominant-baseline="central" class="rtext">{tplText(tp)}</text>
+            </g>
+          </g>
+        {/each}
+        {#each trails as tr (tr.id)}
+          {@const h = tr.size / 2}
+          <g class="trail">
+            <line x1={(tr.from[0] + h) * CELL} y1={(tr.from[1] + h) * CELL} x2={(tr.to[0] + h) * CELL} y2={(tr.to[1] + h) * CELL} class="tline" />
+            <circle cx={(tr.from[0] + h) * CELL} cy={(tr.from[1] + h) * CELL} r="7" class="tdot" />
+            <g transform="translate({(tr.to[0] + h) * CELL + 18} {(tr.to[1] + h) * CELL - 26})">
+              <rect x="0" y="-13" width={boxW(`${tr.ft} ${t.ft}`)} height="26" rx="6" class="rlabel" /><text x={boxW(`${tr.ft} ${t.ft}`) / 2} y="0" text-anchor="middle" dominant-baseline="central" class="rtext">{tr.ft} {t.ft}</text>
+            </g>
+          </g>
+        {/each}
+        {#if drag}
+          {@const h = drag.size / 2}
+          {@const ex = Math.round(drag.x)}
+          {@const ey = Math.round(drag.y)}
+          <g class="dragpath">
+            <rect x={ex * CELL} y={ey * CELL} width={drag.size * CELL} height={drag.size * CELL} class="dest" />
+            <line x1={(drag.sx + h) * CELL} y1={(drag.sy + h) * CELL} x2={(ex + h) * CELL} y2={(ey + h) * CELL} class="ruler" />
+            <circle cx={(drag.sx + h) * CELL} cy={(drag.sy + h) * CELL} r="6" class="rdot" />
+            <g transform="translate({(ex + h) * CELL + 20} {(ey + h) * CELL - 28})">
+              <rect x="0" y="-14" width={boxW(dragText())} height="28" rx="6" class="rlabel" /><text x={boxW(dragText()) / 2} y="0" text-anchor="middle" dominant-baseline="central" class="rtext">{dragText()}</text>
+            </g>
           </g>
         {/if}
         {#each game.pings as pg (pg.id)}
@@ -294,7 +377,19 @@
   .ruler { stroke: #f4d98b; stroke-width: 4; stroke-dasharray: 10 6; stroke-linecap: round; filter: drop-shadow(0 0 3px #000); }
   .rdot { fill: #f4d98b; stroke: #2a1a0c; stroke-width: 2; }
   .rlabel { fill: rgba(16, 12, 20, 0.92); stroke: #f4d98b; }
-  .rtext { fill: #f6ead0; font-family: var(--display); font-size: 15px; font-weight: 700; }
+  .rtext { fill: #f6ead0; font-family: var(--display); font-size: 14px; font-weight: 700; }
+  .tline { stroke: #7fd3e6; stroke-width: 3; stroke-dasharray: 6 6; stroke-linecap: round; }
+  .tdot { fill: none; stroke: #7fd3e6; stroke-width: 2.5; }
+  .trail { animation: tplfade 2.6s ease forwards; }
+  .dest { fill: rgba(127, 211, 230, 0.18); stroke: #7fd3e6; stroke-width: 2; stroke-dasharray: 5 4; }
+  .tpl .hit { fill: rgba(224, 112, 90, 0.28); stroke: rgba(255, 170, 140, 0.55); stroke-width: 1; }
+  .tpl .area { fill: rgba(244, 217, 139, 0.12); stroke: #f4d98b; stroke-width: 3; stroke-dasharray: 9 5; filter: drop-shadow(0 0 3px #000); }
+  .tpl:not(.live) { animation: tplfade 6s ease forwards; }
+  @keyframes tplfade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  .shapes { display: inline-flex; gap: 2px; padding: 2px; margin-left: 4px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); }
+  .shape { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px !important; }
+  .shape svg * { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .shape.active svg * { fill: rgba(42, 26, 12, 0.25); }
   .ping { fill: none; stroke: var(--pc); stroke-width: 4; animation: ping 1.1s ease-out 2; transform-box: fill-box; transform-origin: center; }
   .ping.late { animation-delay: 0.35s; }
   @keyframes ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(4); opacity: 0; } }

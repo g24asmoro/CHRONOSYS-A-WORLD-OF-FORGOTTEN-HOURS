@@ -30,7 +30,7 @@
       </div>
       <div class="txt">
         <strong>{shown.who}</strong>
-        <span>{shown.label}</span>
+        <span>{shown.label}{#if shown.kind === 'damage'} — {t.dmg}{/if}</span>
         {#if phase === 'show' && shown.dmg}<span class="dmg">{t.dmg}: <b>{shown.dmg.total}</b> {shown.dmg.type}{#if shown.dmg.crit} · {t.crit}!{/if}</span>{/if}
         {#if phase === 'show' && nat === 'crit'}<em>{t.nat20}</em>{:else if phase === 'show' && nat === 'fumble'}<em>{t.nat1}</em>{/if}
       </div>

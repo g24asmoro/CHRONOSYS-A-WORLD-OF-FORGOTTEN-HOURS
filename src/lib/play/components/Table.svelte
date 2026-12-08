@@ -10,12 +10,24 @@
   import Initiative from './Initiative.svelte';
   import DMPanel from './DMPanel.svelte';
   import RollToast from './RollToast.svelte';
+  import HandoutCard from './HandoutCard.svelte';
 
   const t = $derived(i18n.t.play);
   let selected = $state(null);
   let viewChar = $state(null);
   let mtab = $state('map');
   let copied = $state(false);
+  let mapRef = $state();
+
+  // Show/hide the side panels (and the DM's blocks) to give the map more room. Remembered per browser.
+  const PKEY = 'chronosys-panels';
+  const loadPanels = () => { try { return { left: true, right: true, tools: true, sheet: true, ...JSON.parse(localStorage.getItem(PKEY) || '{}') }; } catch { return { left: true, right: true, tools: true, sheet: true }; } };
+  let panels = $state(loadPanels());
+  function toggle(k) {
+    panels[k] = !panels[k];
+    try { localStorage.setItem(PKEY, JSON.stringify(panels)); } catch {}
+    if (k === 'left' || k === 'right') setTimeout(() => mapRef?.fit(), 60);
+  }
 
   const sheetChar = $derived(game.isDM ? viewChar : game.myChar);
   const players = $derived(Object.values(game.doc?.players ?? {}));
@@ -46,6 +58,10 @@
         <span class="pp" class:on={p.online} title={p.name}>{p.name.slice(0, 1).toUpperCase()}</span>
       {/each}
     </div>
+    <div class="ptoggles">
+      <button class="mini" class:off={!panels.left} onclick={() => toggle('left')} title={t.panelLeft}><Icon name="users" size={14} /> {panels.left ? t.hidePanel : t.showPanel} {t.panelLeft}</button>
+      <button class="mini" class:off={!panels.right} onclick={() => toggle('right')} title={t.panelRight}><Icon name="dice" size={14} /> {panels.right ? t.hidePanel : t.showPanel} {t.panelRight}</button>
+    </div>
     {#if !game.isDM && game.myChar}
       <button class="mini" onclick={() => game.act({ type: 'release' })}>{t.release}</button>
     {/if}
@@ -67,18 +83,28 @@
       <button class:active={mtab === 'log'} onclick={() => (mtab = 'log')}><Icon name="dice" size={16} /> {t.tabLog}</button>
     </nav>
 
-    <div class="grid">
+    <div class="grid" class:noleft={!panels.left} class:noright={!panels.right}>
       <aside class="left" class:show={mtab === 'sheet'}>
         {#if game.isDM}
-          <div class="box"><DMPanel bind:selected bind:viewChar /></div>
+          <button class="fold" class:closed={!panels.tools} onclick={() => toggle('tools')} aria-expanded={panels.tools}>
+            <Icon name="crown" size={14} /> {t.dmTools} <small>{panels.tools ? t.hidePanel : t.showPanel}</small>
+          </button>
+          {#if panels.tools}<div class="box"><DMPanel bind:selected bind:viewChar /></div>{/if}
         {/if}
         {#if sheetChar}
-          <CharacterSheet charId={sheetChar} editable={true} />
+          {#if game.isDM}
+            <button class="fold" class:closed={!panels.sheet} onclick={() => toggle('sheet')} aria-expanded={panels.sheet}>
+              <Icon name="users" size={14} /> {t.sheetTitle} <small>{panels.sheet ? t.hidePanel : t.showPanel}</small>
+            </button>
+          {/if}
+          {#if !game.isDM || panels.sheet}<CharacterSheet charId={sheetChar} editable={true} />{/if}
         {/if}
       </aside>
 
       <main class="center" class:show={mtab === 'map'}>
-        <BattleMap bind:selected />
+        {#if !panels.left}<button class="edge l" onclick={() => toggle('left')} title={t.panelLeft}>›</button>{/if}
+        {#if !panels.right}<button class="edge r" onclick={() => toggle('right')} title={t.panelRight}>‹</button>{/if}
+        <BattleMap bind:this={mapRef} bind:selected />
       </main>
 
       <aside class="right" class:show={mtab === 'log'}>
@@ -91,6 +117,7 @@
 </div>
 
 <RollToast />
+<HandoutCard />
 
 <style>
   .table { width: min(1680px, 100% - 24px); margin: 0 auto; padding: 10px 0 20px; }
@@ -117,12 +144,30 @@
   .mtabs { display: none; }
   .grid { display: grid; grid-template-columns: 370px minmax(0, 1fr) 300px; gap: 10px; height: calc(100vh - 170px); min-height: 560px; }
   .left, .right { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(217, 180, 90, 0.5) transparent; padding-right: 2px; }
-  .center { min-height: 0; }
+  .center { position: relative; min-height: 0; }
+  .ptoggles { display: flex; gap: 6px; }
+  .mini.off { color: var(--muted); border-style: dashed; }
+  .fold { display: flex; align-items: center; gap: 7px; width: 100%; padding: 7px 12px; border-radius: 9px; cursor: pointer; text-align: left; color: var(--gold-2); background: linear-gradient(180deg, #1f1826, #140f19); border: 1px solid rgba(217, 180, 90, 0.35); font-family: var(--display); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fold small { margin-left: auto; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .fold.closed { border-style: dashed; color: var(--muted); }
+  .edge { position: absolute; top: 50%; z-index: 4; translate: 0 -50%; width: 22px; height: 64px; padding: 0; cursor: pointer; color: #2a1a0c; background: linear-gradient(180deg, #f6dc92, #c99a45); border: 1px solid #f4d98b; font-size: 1.1rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+  .edge.l { left: -6px; border-radius: 0 8px 8px 0; }
+  .edge.r { right: -6px; border-radius: 8px 0 0 8px; }
+  @media (min-width: 1201px) {
+    .grid.noleft { grid-template-columns: minmax(0, 1fr) 300px; }
+    .grid.noright { grid-template-columns: 370px minmax(0, 1fr); }
+    .grid.noleft.noright { grid-template-columns: minmax(0, 1fr); }
+    .grid.noleft .left, .grid.noright .right { display: none; }
+  }
   .box { padding: 12px; border-radius: 12px; background: linear-gradient(180deg, #1c1622, #100c14); border: 1px solid rgba(217, 180, 90, 0.3); }
   .logbox { flex: 1; min-height: 200px; display: flex; flex-direction: column; }
   .logbox :global(.log) { flex: 1; min-height: 0; }
   .logbox :global(ol) { flex: 1; }
 
+  @media (min-width: 861px) and (max-width: 1200px) {
+    .grid.noleft { grid-template-columns: minmax(0, 1fr) !important; }
+    .grid.noleft .left, .grid.noright .right { display: none !important; }
+  }
   @media (max-width: 1200px) {
     .grid { grid-template-columns: 340px minmax(0, 1fr); }
     .right { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; overflow: visible; }
@@ -140,5 +185,6 @@
     .right.show { flex-direction: column; }
     .center.show { display: block; height: calc(100vh - 210px); min-height: 420px; }
     .presence { margin-left: 0; }
+    .ptoggles, .edge { display: none; }
   }
 </style>

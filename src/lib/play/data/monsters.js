@@ -30,6 +30,16 @@ export const monsters = [
   { id: 'bugbear', name: 'Bugbear', cr: '1', ac: 16, hp: 27, speed: 30, dex: 14, size: 1, color: '#8a6a3a',
     attacks: [{ name: 'Morningstar', hit: 4, damage: '2d8+2', type: 'piercing' }, { name: 'Javelin', hit: 4, damage: '1d6+2', type: 'piercing' }],
     notes: 'Surprise Attack: +2d6 damage against a surprised creature.' },
+  // ---- The Voices Beneath the Hour (module-specific) ----
+  { id: 'echo-husk', name: 'Echo Husk', cr: '1/4', ac: 12, hp: 11, speed: 30, dex: 13, size: 1, color: '#4a5a8a', module: 'voices',
+    attacks: [{ name: 'Echo Touch', hit: 4, damage: '1d6+2', type: 'necrotic' }],
+    notes: 'Menyerang target terdekat, tidak mengejar keluar bangunan. Saat jatuh, pecah menjadi debu dan memutar kata “bawah”.' },
+  { id: 'echo-warden', name: 'Echo Warden', cr: '2', ac: 13, hp: 42, speed: 30, dex: 14, size: 1, color: '#3a6ab0', module: 'voices',
+    attacks: [
+      { name: 'Echo Strike', hit: 4, damage: '1d6+2', type: 'necrotic', note: 'Multiattack: 2×' },
+      { name: 'Borrowed Moment', save: 'WIS', saveDC: 12, recharge: '5–6', note: 'Gagal: speed 0 sampai awal giliran berikutnya, mendengar suara masa lalunya.' }
+    ],
+    notes: 'Resist necrotic · immune charmed · darkvision 60 ft · Wis save +3. Reaksi Repeated Gesture (1/ronde): kurangi damage 3 saat terkena serangan.' },
   { id: 'ogre', name: 'Ogre', cr: '2', ac: 11, hp: 59, speed: 40, dex: 8, size: 2, color: '#9a7a4a',
     attacks: [{ name: 'Greatclub', hit: 6, damage: '2d8+4', type: 'bludgeoning' }, { name: 'Javelin', hit: 6, damage: '2d6+4', type: 'piercing' }] }
 ];
